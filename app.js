@@ -4440,7 +4440,7 @@
             for (key in object)
               if (hasOwnProperty.call(object, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object[key], properties, indent, prefix2), addedProperties >= OBJECT_WIDTH_LIMIT)) {
                 properties.push([
-                  prefix2 + "\xA0\xA0".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
+                  prefix2 + "  ".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
                   ""
                 ]);
                 break;
@@ -4458,7 +4458,7 @@
                 break;
               } else {
                 if (readReactElementTypeof(value) === REACT_ELEMENT_TYPE) {
-                  var typeName2 = getComponentNameFromType(value.type) || "\u2026", key = value.key;
+                  var typeName2 = getComponentNameFromType(value.type) || "…", key = value.key;
                   value = value.props;
                   var propsKeys = Object.keys(value), propsLength = propsKeys.length;
                   if (null == key && 0 === propsLength) {
@@ -4466,11 +4466,11 @@
                     break;
                   }
                   if (3 > indent || 1 === propsLength && "children" === propsKeys[0] && null == key) {
-                    value = "<" + typeName2 + " \u2026 />";
+                    value = "<" + typeName2 + " … />";
                     break;
                   }
                   properties.push([
-                    prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+                    prefix2 + "  ".repeat(indent) + propertyName,
                     "<" + typeName2
                   ]);
                   null !== key && addValueToProperties(
@@ -4493,7 +4493,7 @@
                       break;
                   properties.push([
                     "",
-                    propertyName ? ">\u2026</" + typeName2 + ">" : "/>"
+                    propertyName ? ">…</" + typeName2 + ">" : "/>"
                   ]);
                   return;
                 }
@@ -4507,12 +4507,12 @@
                 if ("Array" === typeName2) {
                   if (propKey = value.length > OBJECT_WIDTH_LIMIT, key = getArrayKind(value), key === PRIMITIVE_ARRAY || key === EMPTY_ARRAY) {
                     value = JSON.stringify(
-                      propKey ? value.slice(0, OBJECT_WIDTH_LIMIT).concat("\u2026") : value
+                      propKey ? value.slice(0, OBJECT_WIDTH_LIMIT).concat("…") : value
                     );
                     break;
                   } else if (key === ENTRIES_ARRAY) {
                     properties.push([
-                      prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+                      prefix2 + "  ".repeat(indent) + propertyName,
                       ""
                     ]);
                     for (propertyName = 0; propertyName < value.length && propertyName < OBJECT_WIDTH_LIMIT; propertyName++)
@@ -4525,7 +4525,7 @@
                       );
                     propKey && addValueToProperties(
                       OBJECT_WIDTH_LIMIT.toString(),
-                      "\u2026",
+                      "…",
                       properties,
                       indent + 1,
                       prefix2
@@ -4558,15 +4558,15 @@
                     return;
                   }
                   properties.push([
-                    "\xA0\xA0".repeat(indent) + propertyName,
+                    "  ".repeat(indent) + propertyName,
                     "Promise"
                   ]);
                   return;
                 }
                 "Object" === typeName2 && (propKey = Object.getPrototypeOf(value)) && "function" === typeof propKey.constructor && (typeName2 = propKey.constructor.name);
                 properties.push([
-                  prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
-                  "Object" === typeName2 ? 3 > indent ? "" : "\u2026" : typeName2
+                  prefix2 + "  ".repeat(indent) + propertyName,
+                  "Object" === typeName2 ? 3 > indent ? "" : "…" : typeName2
                 ]);
                 3 > indent && addObjectToProperties(value, properties, indent + 1, prefix2);
                 return;
@@ -4576,8 +4576,8 @@
               value = "" === value || "string" !== typeof value ? "() => {}" : value + "() {}";
               break;
             case "string":
-              value = value === OMITTED_PROP_ERROR ? "\u2026" : JSON.stringify(
-                1024 <= value.length ? value.slice(0, 1023) + "\u2026" : value
+              value = value === OMITTED_PROP_ERROR ? "…" : JSON.stringify(
+                1024 <= value.length ? value.slice(0, 1023) + "…" : value
               );
               break;
             case "undefined":
@@ -4590,7 +4590,7 @@
               value = String(value);
           }
           properties.push([
-            prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+            prefix2 + "  ".repeat(indent) + propertyName,
             value
           ]);
         }
@@ -4606,8 +4606,8 @@
               break;
             }
             key in next || (properties.push([
-              REMOVED + "\xA0\xA0".repeat(indent) + key,
-              "\u2026"
+              REMOVED + "  ".repeat(indent) + key,
+              "…"
             ]), isDeeplyEqual = false);
             prevPropertiesChecked++;
           }
@@ -4626,10 +4626,10 @@
               var nextValue = next[_key];
               if (key !== nextValue) {
                 if (0 === indent && "children" === _key) {
-                  isDeeplyEqual = "\xA0\xA0".repeat(indent) + _key;
+                  isDeeplyEqual = "  ".repeat(indent) + _key;
                   properties.push(
-                    [REMOVED + isDeeplyEqual, "\u2026"],
-                    [ADDED + isDeeplyEqual, "\u2026"]
+                    [REMOVED + isDeeplyEqual, "…"],
+                    [ADDED + isDeeplyEqual, "…"]
                   );
                   isDeeplyEqual = false;
                   continue;
@@ -4638,9 +4638,9 @@
                   if ("object" === typeof key && "object" === typeof nextValue && null !== key && null !== nextValue && readReactElementTypeof(key) === readReactElementTypeof(nextValue))
                     if (readReactElementTypeof(nextValue) === REACT_ELEMENT_TYPE) {
                       if (key.type === nextValue.type && key.key === nextValue.key) {
-                        key = getComponentNameFromType(nextValue.type) || "\u2026";
-                        isDeeplyEqual = "\xA0\xA0".repeat(indent) + _key;
-                        key = "<" + key + " \u2026 />";
+                        key = getComponentNameFromType(nextValue.type) || "…";
+                        isDeeplyEqual = "  ".repeat(indent) + _key;
+                        key = "<" + key + " … />";
                         properties.push(
                           [REMOVED + isDeeplyEqual, key],
                           [ADDED + isDeeplyEqual, key]
@@ -4652,7 +4652,7 @@
                       var prevKind = Object.prototype.toString.call(key), nextKind = Object.prototype.toString.call(nextValue);
                       if (prevKind === nextKind && ("[object Object]" === nextKind || "[object Array]" === nextKind)) {
                         prevKind = [
-                          UNCHANGED + "\xA0\xA0".repeat(indent) + _key,
+                          UNCHANGED + "  ".repeat(indent) + _key,
                           "[object Array]" === nextKind ? "Array" : ""
                         ];
                         properties.push(prevKind);
@@ -4669,7 +4669,7 @@
                   else if ("function" === typeof key && "function" === typeof nextValue && key.name === nextValue.name && key.length === nextValue.length && (prevKind = Function.prototype.toString.call(key), nextKind = Function.prototype.toString.call(nextValue), prevKind === nextKind)) {
                     key = "" === nextValue.name ? "() => {}" : nextValue.name + "() {}";
                     properties.push([
-                      UNCHANGED + "\xA0\xA0".repeat(indent) + _key,
+                      UNCHANGED + "  ".repeat(indent) + _key,
                       key + " Referentially unequal function closure. Consider memoization."
                     ]);
                     continue;
@@ -4681,8 +4681,8 @@
               }
             } else
               properties.push([
-                ADDED + "\xA0\xA0".repeat(indent) + _key,
-                "\u2026"
+                ADDED + "  ".repeat(indent) + _key,
+                "…"
               ]), isDeeplyEqual = false;
             prevPropertiesChecked++;
           }
@@ -4718,7 +4718,7 @@
               props,
               child,
               0
-            ), 1 < child.length ? (props && !alreadyWarnedForDeepEquality && 0 === (alternate.lanes & committedLanes) && 100 < fiber.actualDuration ? (alreadyWarnedForDeepEquality = true, child[0] = reusableDeeplyEqualPropsEntry, reusableComponentDevToolDetails.color = "warning", reusableComponentDevToolDetails.tooltipText = DEEP_EQUALITY_WARNING) : (reusableComponentDevToolDetails.color = selfTime, reusableComponentDevToolDetails.tooltipText = name), reusableComponentDevToolDetails.properties = child, reusableComponentOptions.start = startTime, reusableComponentOptions.end = endTime, fiber = "\u200B" + name, null != wasHydrated ? wasHydrated.run(
+            ), 1 < child.length ? (props && !alreadyWarnedForDeepEquality && 0 === (alternate.lanes & committedLanes) && 100 < fiber.actualDuration ? (alreadyWarnedForDeepEquality = true, child[0] = reusableDeeplyEqualPropsEntry, reusableComponentDevToolDetails.color = "warning", reusableComponentDevToolDetails.tooltipText = DEEP_EQUALITY_WARNING) : (reusableComponentDevToolDetails.color = selfTime, reusableComponentDevToolDetails.tooltipText = name), reusableComponentDevToolDetails.properties = child, reusableComponentOptions.start = startTime, reusableComponentOptions.end = endTime, fiber = "​" + name, null != wasHydrated ? wasHydrated.run(
               performance.measure.bind(
                 performance,
                 fiber,
@@ -4789,7 +4789,7 @@
                   }
                 }
               };
-              name = "\u200B" + name;
+              name = "​" + name;
               debugTask ? debugTask.run(performance.measure.bind(performance, name, fiber)) : performance.measure(name, fiber);
               performance.clearMeasures(name);
             }
@@ -4823,7 +4823,7 @@
                   }
                 };
                 fiber = fiber._debugTask;
-                endTime = "\u200B" + name;
+                endTime = "​" + name;
                 fiber ? fiber.run(
                   performance.measure.bind(performance, endTime, startTime)
                 ) : performance.measure(endTime, startTime);
@@ -6483,7 +6483,7 @@
                 }
                 runWithFiberInDEV(workInProgress2, function() {
                   console.error(
-                    "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted \u2014 the behavior is unsupported and could change in a future version.",
+                    "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.",
                     key
                   );
                 });
@@ -21344,7 +21344,7 @@
             return;
           }
           console.error(error);
-        }, OMITTED_PROP_ERROR = "This object has been omitted by React in the console log to avoid sending too much data from the server. Try logging smaller or more specific objects.", EMPTY_ARRAY = 0, COMPLEX_ARRAY = 1, PRIMITIVE_ARRAY = 2, ENTRIES_ARRAY = 3, OBJECT_WIDTH_LIMIT = 100, REMOVED = "-\xA0", ADDED = "+\xA0", UNCHANGED = "\u2007\xA0", supportsUserTiming = "undefined" !== typeof console && "function" === typeof console.timeStamp && "undefined" !== typeof performance && "function" === typeof performance.measure, COMPONENTS_TRACK = "Components \u269B", LANES_TRACK_GROUP = "Scheduler \u269B", currentTrack = "Blocking", alreadyWarnedForDeepEquality = false, reusableComponentDevToolDetails = {
+        }, OMITTED_PROP_ERROR = "This object has been omitted by React in the console log to avoid sending too much data from the server. Try logging smaller or more specific objects.", EMPTY_ARRAY = 0, COMPLEX_ARRAY = 1, PRIMITIVE_ARRAY = 2, ENTRIES_ARRAY = 3, OBJECT_WIDTH_LIMIT = 100, REMOVED = "- ", ADDED = "+ ", UNCHANGED = "  ", supportsUserTiming = "undefined" !== typeof console && "function" === typeof console.timeStamp && "undefined" !== typeof performance && "function" === typeof performance.measure, COMPONENTS_TRACK = "Components ⚛", LANES_TRACK_GROUP = "Scheduler ⚛", currentTrack = "Blocking", alreadyWarnedForDeepEquality = false, reusableComponentDevToolDetails = {
           color: "primary",
           properties: null,
           tooltipText: "",
@@ -24107,918 +24107,925 @@
   });
 
   // src/data.ts
-  var weeks, phrases, prep;
+  var weeks, phrases, prepWeek;
   var init_data = __esm({
     "src/data.ts"() {
       weeks = [
         {
-          "title": "\u7B2C 1 \u5468 \xB7 12/21 \u2013 12/27 \xB7 \u8DD1\u901A\u6D41\u7A0B",
+          "title": "第 1 周 · 12/21 – 12/27 · 跑通流程",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B8C\u6574\u8BD5\u8DD1\u4E00\u5929\uFF1A15 \u5206\u949F\u6247\u8D1D\u5355\u8BCD + 15 \u5206\u949F\u7CBE\u542C\uFF081 \u671F 6 Minute English\uFF09\uFF0C\u8BB0\u4E0B\u5361\u5728\u54EA\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A 30 \u5206\u949F\u7ED1\u5728\u5DF2\u6709\u4E60\u60EF\u4E0A\uFF08\u901A\u52E4\u3001\u5348\u996D\u540E\u6216\u7761\u524D\uFF09\uFF0C\u4ECA\u5929\u6309\u6B64\u65F6\u6BB5\u5B8C\u6210\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7CBE\u542C 1 \u671F 6 Minute English\uFF1A\u7B2C\u4E00\u904D\u542C\u5927\u610F\uFF0C\u7B2C\u4E8C\u904D\u9010\u53E5\u542C\uFF0C\u8BB0\u4E0B\u542C\u4E0D\u61C2\u7684\u539F\u56E0\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8DDF\u8BFB\u672C\u5468\u542C\u8FC7\u7684\u90A3\u671F\u6750\u6599 15 \u5206\u949F\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\uFF1A\u628A\u8BCD\u6C47\u91CF\u3001\u542C\u61C2\u6BD4\u4F8B\u586B\u8FDB\u672C\u5468\u8BB0\u5F55\uFF1B\u5B9A\u4E0B\u4E0B\u5468\u56FA\u5B9A\u5B66\u4E60\u65F6\u6BB5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：完整试跑一天：15 分钟扇贝单词 + 15 分钟精听（1 期 6 Minute English），记下卡在哪。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：把 30 分钟绑在已有习惯上（通勤、午饭后或睡前），今天按此时段完成。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：精听 1 期 6 Minute English：第一遍听大意，第二遍逐句听，记下听不懂的原因。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：跟读本周听过的那期材料 15 分钟。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘：把词汇量、听懂比例填进本周记录；定下下周固定学习时段。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A\u8BCD\u6C47\u91CF \u9605\u8BFB 3710 / \u542C\u529B 3203\uFF08\u6247\u8D1D\uFF0C12/18 \u8D77\u70B9\u57FA\u7EBF\uFF09\uFF1B\u542C\u61C2\u6BD4\u4F8B \u5F85\u6D4B"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）：词汇量 阅读 3710 / 听力 3203（扇贝，12/18 起点基线）；听懂比例 待测"
         },
         {
-          "title": "\u7B2C 2 \u5468 \xB7 12/28 \u2013 1/3 \xB7 \u56FA\u5B9A\u65F6\u95F4",
+          "title": "第 2 周 · 12/28 – 1/3 · 固定时间",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A 30 \u5206\u949F\u7ED1\u5728\u5DF2\u6709\u4E60\u60EF\u4E0A\uFF0C\u5982\u901A\u52E4\u3001\u5348\u996D\u540E\u3001\u7761\u524D\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8FDE\u7EED 3 \u5929\u5B8C\u6210\u6253\u5361\uFF0C\u6F0F\u4E86\u5C31\u8C03\u6574\u65F6\u6BB5\u800C\u4E0D\u662F\u653E\u5F03\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u54EA\u4E2A\u65F6\u6BB5\u6700\u4E0D\u5BB9\u6613\u88AB\u6253\u65AD\uFF0C\u56FA\u5B9A\u4E0B\u6765\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7CBE\u542C 1 \u671F ESL Pod\uFF0C\u611F\u53D7\u4E0E BBC \u7684\u8BED\u901F\u5DEE\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u4ECE\u5DE5\u4F5C\u90AE\u4EF6\u91CC\u627E\u5019\u9009\u9AD8\u9891\u8BCD\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：把 30 分钟绑在已有习惯上，如通勤、午饭后、睡前。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：连续 3 天完成打卡，漏了就调整时段而不是放弃。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录哪个时段最不容易被打断，固定下来。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：精听 1 期 ESL Pod，感受与 BBC 的语速差。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：从工作邮件里找候选高频词。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 3 \u5468 \xB7 1/4 \u2013 1/10 \xB7 \u7B2C\u4E00\u6279\u9AD8\u9891\u8BCD",
+          "title": "第 3 周 · 1/4 – 1/10 · 第一批高频词",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4ECE\u5DE5\u4F5C\u90AE\u4EF6\u91CC\u6311 10 \u4E2A\u773C\u719F\u4F46\u4E0D\u4F1A\u7528\u7684\u8BCD\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u8FD9 10 \u4E2A\u8BCD\u5404\u9020\u4E00\u4E2A\u5DE5\u4F5C\u76F8\u5173\u7684\u53E5\u5B50\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u53E5\u5B50\u51FA\u58F0\u8BFB 2 \u904D\uFF0C\u5B58\u8FDB\u5907\u5FD8\u5F55\u968F\u65F6\u770B\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u5176\u4E2D 5 \u4E2A\u8BCD\u5199\u4E00\u6BB5 5 \u53E5\u7684\u82F1\u6587\u5468\u62A5\u6458\u8981\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A 10 \u4E2A\u53E5\u5B50\u518D\u51FA\u58F0\u8BFB\u4E00\u904D\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：从工作邮件里挑 10 个眼熟但不会用的词。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用这 10 个词各造一个工作相关的句子。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：把句子出声读 2 遍，存进备忘录随时看。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：用其中 5 个词写一段 5 句的英文周报摘要。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把 10 个句子再出声读一遍。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 4 \u5468 \xB7 1/11 \u2013 1/17 \xB7 \u6708\u5EA6\u590D\u76D8\u4E0E\u5DE9\u56FA",
+          "title": "第 4 周 · 1/11 – 1/17 · 月度复盘与巩固",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u590D\u4E60\u6247\u8D1D\u751F\u8BCD\u672C\u91CC\u672C\u6708\u79EF\u7D2F\u7684\u6240\u6709\u751F\u8BCD\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u91CD\u542C\u672C\u6708\u7B2C\u4E00\u671F\u7CBE\u542C\u6750\u6599\uFF0C\u5BF9\u6BD4\u6708\u521D\u7684\u542C\u61C2\u611F\u53D7\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7CBE\u542C 1 \u671F\u65B0 6 Minute English\uFF0C\u68C0\u9A8C\u9010\u53E5\u542C\u61C2\u7387\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u672C\u6708\u7684\u9AD8\u9891\u8BCD\u53E5\u5B50\u6574\u7406\u6210\u4E00\u9875\uFF0C\u51FA\u58F0\u8BFB 2 \u904D\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6708\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1A\u6D41\u7A0B\u662F\u5426\u8DD1\u987A\u3001\u54EA\u4E2A\u65F6\u6BB5\u6700\u7A33\u3001\u4E0B\u6708\u6539\u8FDB 1 \u4EF6\u4E8B\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：复习扇贝生词本里本月积累的所有生词。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：重听本月第一期精听材料，对比月初的听懂感受。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：精听 1 期新 6 Minute English，检验逐句听懂率。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把本月的高频词句子整理成一页，出声读 2 遍。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：月度复盘填记录：流程是否跑顺、哪个时段最稳、下月改进 1 件事。"
           ],
           "notes": [
-            "\u80FD\u9010\u53E5\u542C\u61C2\u6162\u901F\u6750\u6599\uFF0C\u5206\u6E05\u300C\u5355\u8BCD\u4E0D\u8BA4\u8BC6\u300D\u548C\u300C\u8FDE\u8BFB\u542C\u4E0D\u51FA\u300D\u4E24\u7C7B\u969C\u788D\u3002"
+            "能逐句听懂慢速材料，分清「单词不认识」和「连读听不出」两类障碍。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 5 \u5468 \xB7 1/18 \u2013 1/24 \xB7 \u9010\u53E5\u7CBE\u542C\u5165\u95E8",
+          "title": "第 5 周 · 1/18 – 1/24 · 逐句精听入门",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9009 1 \u671F 6 Minute English\uFF0C\u7B2C\u4E00\u904D\u53EA\u542C\u5927\u610F\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9010\u53E5\u542C\uFF0C\u6BCF\u53E5\u542C 3 \u904D\u8FD8\u542C\u4E0D\u61C2\u518D\u770B\u6587\u672C\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EDF\u8BA1\u542C\u4E0D\u61C2\u7684\u53E5\u5B50\uFF1A\u662F\u5355\u8BCD\u4E0D\u8BA4\u8BC6\uFF0C\u8FD8\u662F\u8FDE\u8BFB\u6CA1\u542C\u51FA\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u7EDF\u8BA1\u51FA\u7684\u751F\u8BCD\u52A0\u5165\u6247\u8D1D\u751F\u8BCD\u672C\uFF1B\u8FDE\u8BFB\u53E5\u8DDF\u8BFB 3 \u904D\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u518D\u627E 3 \u53E5\u300C\u8BCD\u90FD\u8BA4\u8BC6\u4F46\u542C\u4E0D\u51FA\u300D\u7684\u53E5\u5B50\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 6 \u5468 \xB7 1/25 \u2013 1/31 \xB7 \u653B\u514B\u8FDE\u8BFB",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u627E 3 \u53E5\u300C\u6BCF\u4E2A\u8BCD\u90FD\u8BA4\u8BC6\u4F46\u542C\u4E0D\u51FA\u300D\u7684\u53E5\u5B50\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5BF9\u7167\u6587\u672C\u53CD\u590D\u542C\uFF0C\u6807\u51FA\u8FDE\u8BFB\u548C\u5F31\u8BFB\u7684\u4F4D\u7F6E\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8DDF\u8BFB\u8FD9 3 \u53E5\u5404 5 \u904D\uFF0C\u5F55\u97F3\u548C\u539F\u97F3\u5BF9\u6BD4\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6362 3 \u53E5\u65B0\u53E5\u5B50\uFF0C\u81EA\u5DF1\u5148\u6807\u8FDE\u8BFB\u4F4D\u7F6E\uFF0C\u518D\u5BF9\u7167\u6587\u672C\u9A8C\u8BC1\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406\u672C\u5468\u6807\u51FA\u7684\u8FDE\u8BFB\u89C4\u5F8B\uFF08\u5982 an hour \u8BFB\u4F5C uh-nour\uFF09\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：选 1 期 6 Minute English，第一遍只听大意。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：逐句听，每句听 3 遍还听不懂再看文本。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：统计听不懂的句子：是单词不认识，还是连读没听出。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把统计出的生词加入扇贝生词本；连读句跟读 3 遍。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：再找 3 句「词都认识但听不出」的句子。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 7 \u5468 \xB7 2/1 \u2013 2/7 \xB7 \u7CBE\u542C\u52A0\u91CF",
+          "title": "第 6 周 · 1/25 – 1/31 · 攻克连读",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9009\u4E00\u671F 5\uFF5E6 \u5206\u949F\u7684\u6750\u6599\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9010\u53E5\u7CBE\u542C\u5B8C\uFF0C\u7528\u82F1\u6587\u5199 3 \u53E5\u6458\u8981\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u91CD\u542C\u5168\u7BC7\uFF0C\u5BF9\u6BD4\u7B2C\u4E00\u6B21\u7684\u542C\u61C2\u6BD4\u4F8B\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u6458\u8981\u6269\u5199\u6210 5 \u53E5\uFF0C\u51FA\u58F0\u8BFB 2 \u904D\u5E76\u5F55\u97F3\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u627E\u51FA\u672C\u6708\u6700\u96BE\u7684\u4E00\u671F\u6750\u6599\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：找 3 句「每个词都认识但听不出」的句子。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：对照文本反复听，标出连读和弱读的位置。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：跟读这 3 句各 5 遍，录音和原音对比。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：换 3 句新句子，自己先标连读位置，再对照文本验证。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；整理本周标出的连读规律（如 an hour 读作 uh-nour）。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 8 \u5468 \xB7 2/8 \u2013 2/14 \xB7 \u7CBE\u542C\u590D\u76D8",
+          "title": "第 7 周 · 2/1 – 2/7 · 精听加量",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u56DE\u542C\u7B2C 5 \u5468\u90A3\u671F\u6750\u6599\uFF0C\u770B\u662F\u5426\u8F7B\u677E\u4E86\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6574\u7406\u4E00\u4EFD\u300C\u6211\u5E38\u542C\u4E0D\u51FA\u7684\u58F0\u97F3\u300D\u6E05\u5355\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u672C\u6708\u542C\u61C2\u6BD4\u4F8B\u7684\u53D8\u5316\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u6E05\u5355\u91CC\u6700\u96BE\u7684 3 \u4E2A\u58F0\u97F3\uFF0C\u5404\u627E 2 \u4E2A\u4F8B\u53E5\u8DDF\u8BFB\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6247\u8D1D\u8BCD\u6C47\u91CF\u590D\u6D4B\uFF08\u9605\u8BFB+\u542C\u529B\uFF09\uFF0C\u5BF9\u6BD4 12/18 \u57FA\u7EBF\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：选一期 5～6 分钟的材料。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：逐句精听完，用英文写 3 句摘要。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：重听全篇，对比第一次的听懂比例。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把摘要扩写成 5 句，出声读 2 遍并录音。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：找出本月最难的一期材料。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 8 周 · 2/8 – 2/14 · 精听复盘",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：回听第 5 周那期材料，看是否轻松了。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：整理一份「我常听不出的声音」清单。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录本月听懂比例的变化。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：用清单里最难的 3 个声音，各找 2 个例句跟读。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；扇贝词汇量复测（阅读+听力），对比 12/18 基线。"
           ],
           "notes": [
-            "\u4E00\u6BB5 1 \u5206\u949F\u6750\u6599\u7684\u5F71\u5B50\u8DDF\u8BFB\u5F55\u97F3\uFF0C\u6708\u521D\u6708\u672B\u5BF9\u6BD4\u80FD\u542C\u51FA\u660E\u663E\u8FDB\u6B65\u3002"
+            "一段 1 分钟材料的影子跟读录音，月初月末对比能听出明显进步。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 9 \u5468 \xB7 2/15 \u2013 2/21 \xB7 \u8DDF\u8BFB\u5165\u95E8",
+          "title": "第 9 周 · 2/15 – 2/21 · 跟读入门",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9009 1 \u5206\u949F\u6162\u901F\u6750\u6599\uFF0C\u9010\u53E5\u8DDF\u8BFB\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u540C\u4E00\u6BB5\u8DDF\u8BFB 5 \u904D\uFF0C\u6700\u540E\u4E00\u904D\u5F55\u97F3\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5BF9\u6BD4\u539F\u97F3\uFF0C\u627E 2 \u4E2A\u6700\u660E\u663E\u7684\u5DEE\u8DDD\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9 2 \u4E2A\u5DEE\u8DDD\u5404\u7EC3 10 \u904D\uFF0C\u518D\u5F55\u4E00\u6B21\u5BF9\u6BD4\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u4E86\u89E3 shadowing \u600E\u4E48\u7EC3\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：选 1 分钟慢速材料，逐句跟读。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：同一段跟读 5 遍，最后一遍录音。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：对比原音，找 2 个最明显的差距。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：针对 2 个差距各练 10 遍，再录一次对比。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：了解 shadowing 怎么练。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 10 \u5468 \xB7 2/22 \u2013 2/28 \xB7 \u5F71\u5B50\u8DDF\u8BFB",
+          "title": "第 10 周 · 2/22 – 2/28 · 影子跟读",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 shadowing\uFF1A\u843D\u540E\u539F\u97F3 1\uFF5E2 \u79D2\u540C\u6B65\u590D\u8FF0\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u540C\u4E00\u6BB5 1 \u5206\u949F\u6750\u6599\u505A shadowing\uFF0C\u7EC3\u6EE1 30 \u5206\u949F\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5F55\u97F3\u5BF9\u6BD4\u5468\u4E00\uFF0C\u542C\u51FA\u8FDB\u6B65\u5C31\u5B58\u6863\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6362\u4E00\u6BB5\u65B0 1 \u5206\u949F\u6750\u6599\u8BD5 shadowing\uFF0C\u611F\u53D7\u96BE\u5EA6\u5DEE\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u672C\u5468\u5F55\u97F3\u6309\u300C\u65E5\u671F+\u6750\u6599\u540D\u300D\u5B58\u6863\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 shadowing：落后原音 1～2 秒同步复述。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：同一段 1 分钟材料做 shadowing，练满 30 分钟。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：录音对比周一，听出进步就存档。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：换一段新 1 分钟材料试 shadowing，感受难度差。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把本周录音按「日期+材料名」存档。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 11 \u5468 \xB7 3/1 \u2013 3/7 \xB7 \u8BED\u97F3\u8BED\u8C03",
+          "title": "第 11 周 · 3/1 – 3/7 · 语音语调",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9009\u4E00\u6BB5\u4F1A\u8BAE\u7C7B\u97F3\u9891\uFF0C\u6807\u51FA\u91CD\u8BFB\u7684\u8BCD\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u4EFF\u8BED\u8C03\u8DDF\u8BFB\uFF0C\u91CD\u70B9\u6A21\u4EFF\u300C\u5F3A\u8C03\u300D\u7684\u611F\u89C9\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u540C\u6837\u7684\u8BED\u8C03\u8BFB\u81EA\u5DF1\u7684 3 \u53E5\u5DE5\u4F5C\u53E5\u5B50\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7ED9 3 \u53E5\u5DE5\u4F5C\u53E5\u5B50\u5F55\u97F3\uFF0C\u56DE\u542C\u8BED\u8C03\u662F\u5426\u81EA\u7136\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u627E\u51FA\u7B2C 9 \u5468\u7528\u8FC7\u7684\u90A3\u6BB5\u6750\u6599\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：选一段会议类音频，标出重读的词。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：模仿语调跟读，重点模仿「强调」的感觉。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：用同样的语调读自己的 3 句工作句子。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：给 3 句工作句子录音，回听语调是否自然。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：找出第 9 周用过的那段材料。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 12 \u5468 \xB7 3/8 \u2013 3/14 \xB7 \u8DDF\u8BFB\u590D\u76D8",
+          "title": "第 12 周 · 3/8 – 3/14 · 跟读复盘",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u91CD\u5F55\u7B2C 9 \u5468\u7684\u6750\u6599\uFF0C\u5BF9\u6BD4\u6708\u521D\u5F55\u97F3\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528 ELSA Speak \u505A\u4E00\u6B21\u53D1\u97F3\u8BC4\u5206\uFF0C\u627E\u6700\u5DEE\u7684 2 \u4E2A\u97F3\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u4E0B\u5B63\u5EA6\u8981\u7EE7\u7EED\u653B\u7684 2 \u4E2A\u97F3\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9 2 \u4E2A\u5F31\u97F3\u5728 ELSA \u5404\u7EC3 15 \u5206\u949F\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406\u672C\u6708 3 \u6B21\u5F55\u97F3\uFF0C\u542C\u4E00\u904D\u8FDB\u6B65\u8F68\u8FF9\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：重录第 9 周的材料，对比月初录音。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用 ELSA Speak 做一次发音评分，找最差的 2 个音。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录下季度要继续攻的 2 个音。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：针对 2 个弱音在 ELSA 各练 15 分钟。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；整理本月 3 次录音，听一遍进步轨迹。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 13 \u5468 \xB7 3/15 \u2013 3/21 \xB7 \u5B63\u5EA6\u7559\u767D",
+          "title": "第 13 周 · 3/15 – 3/21 · 季度留白",
           "todos": [],
           "notes": [
-            "\u672C\u5468\u6574\u5468\u7559\u767D\uFF0C\u53EA\u4FDD\u6301\u6BCF\u5929 15 \u5206\u949F\u5355\u8BCD\u4E0D\u65AD\u7EBF\u3002\u82E5\u6709\u7CBE\u529B\uFF0C\u56DE\u542C\u4E00\u6B21\u6708\u521D\u7684\u5F55\u97F3\uFF0C\u611F\u53D7\u8FDB\u6B65\u3002",
-            "16 \u53E5\u4F1A\u8BAE\u9AD8\u9891\u53E5\u7EC3\u5230\u8131\u7A3F\u80FD\u8BF4\u51FA\uFF0C\u8986\u76D6\u5F00\u573A\u3001\u6F84\u6E05\u3001\u4E89\u53D6\u65F6\u95F4\u3001\u603B\u7ED3\u3002"
+            "本周整周留白，只保持每天 15 分钟单词不断线。若有精力，回听一次月初的录音，感受进步。",
+            "16 句会议高频句练到脱稿能说出，覆盖开场、澄清、争取时间、总结。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 14 \u5468 \xB7 3/22 \u2013 3/28 \xB7 \u5F00\u573A\u4E0E\u4ECB\u7ECD",
+          "title": "第 14 周 · 3/22 – 3/28 · 开场与介绍",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\u5F00\u573A\u53E5\uFF1AShall we get started? / Let me briefly introduce myself.",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6362\u6210\u81EA\u5DF1\u9879\u76EE\u7684\u5185\u5BB9\uFF0C\u5404\u8BF4 3 \u904D\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u4F1A\u8BAE\u5F00\u573A 1 \u5206\u949F\uFF0C\u5F55\u97F3\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u56DE\u542C\u5F55\u97F3\u6539 2 \u5904\uFF0C\u91CD\u5F55\u4E00\u7248\u6EE1\u610F\u7684\u5B58\u6863\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\u7684 4 \u53E5\u6F84\u6E05\u53E5\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 15 \u5468 \xB7 3/29 \u2013 4/4 \xB7 \u6F84\u6E05\u4E0E\u786E\u8BA4",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 4 \u53E5\uFF1ACould you say that again? / Just to confirm, do you mean...?",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u770B\u4E00\u6BB5\u4F1A\u8BAE\u89C6\u9891\uFF0C\u627E\u51FA 3 \u4E2A\u8BE5\u7528\u6F84\u6E05\u53E5\u7684\u65F6\u523B\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A4 \u53E5\u7EC3\u5230\u4E0D\u770B\u7A3F\u80FD\u8BF4\u51FA\u3002\u8FD9\u662F\u4F60\u7684\u4FDD\u547D\u53E5\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u548C AI \u8BED\u97F3\u5BF9\u8BDD 15 \u5206\u949F\uFF0C\u6545\u610F\u7528\u4E0A 2 \u6B21\u6F84\u6E05\u53E5\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A 4 \u53E5\u5B58\u8FDB\u624B\u673A\u4FBF\u7B7E\uFF0C\u968F\u65F6\u770B\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句开场句：Shall we get started? / Let me briefly introduce myself.",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：换成自己项目的内容，各说 3 遍。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：模拟会议开场 1 分钟，录音。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：回听录音改 2 处，重录一版满意的存档。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周的 4 句澄清句。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 16 \u5468 \xB7 4/5 \u2013 4/11 \xB7 \u4E89\u53D6\u65F6\u95F4",
+          "title": "第 15 周 · 3/29 – 4/4 · 澄清与确认",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\uFF1ALet me check with the team and get back to you by Friday.",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7ED3\u5408\u4E00\u4E2A\u771F\u5B9E\u5DE5\u4F5C\u95EE\u9898\u9020\u53E5\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u5230\u8131\u53E3\u800C\u51FA\u3002\u6CA1\u542C\u61C2\u65F6\u5148\u7528\u6F84\u6E05\u53E5\uFF0C\u518D\u7528\u5B83\u515C\u5E95\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\uFF1A\u8BA9 AI \u626E\u6F14\u5BA2\u6237\u8FFD\u95EE\uFF0C\u4F60\u7528\u4E89\u53D6\u65F6\u95F4\u53E5\u56DE\u5E94 3 \u6B21\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\u7684\u603B\u7ED3\u53E5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 4 句：Could you say that again? / Just to confirm, do you mean...?",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：看一段会议视频，找出 3 个该用澄清句的时刻。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：4 句练到不看稿能说出。这是你的保命句。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：和 AI 语音对话 15 分钟，故意用上 2 次澄清句。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把 4 句存进手机便签，随时看。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 17 \u5468 \xB7 4/12 \u2013 4/18 \xB7 \u603B\u7ED3\u4E0E\u884C\u52A8\u9879",
+          "title": "第 16 周 · 4/5 – 4/11 · 争取时间",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\uFF1ALet me recap what we agreed on.",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u82F1\u8BED\u590D\u8FF0\u6700\u8FD1\u4E00\u6B21\u771F\u5B9E\u4F1A\u8BAE\u7684 3 \u4E2A\u884C\u52A8\u9879\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5F55\u97F3\u68C0\u67E5\uFF1A\u662F\u5426\u8BF4\u6E05\u4E86\u8C01\u3001\u505A\u4EC0\u4E48\u3001\u4F55\u65F6\u5B8C\u6210\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A 16 \u53E5\u53E5\u578B\u6574\u4F53\u8FC7\u4E00\u904D\uFF0C\u6807\u51FA\u6700\u4E0D\u719F\u7684 3 \u53E5\u52A0\u7EC3\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B16 \u53E5\u8131\u7A3F\u6D4B\u8BD5\uFF0C\u901A\u8FC7\u51E0\u53E5\u8BB0\u51E0\u53E5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句：Let me check with the team and get back to you by Friday.",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：结合一个真实工作问题造句。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：练到脱口而出。没听懂时先用澄清句，再用它兜底。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟：让 AI 扮演客户追问，你用争取时间句回应 3 次。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周的总结句。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 17 周 · 4/12 – 4/18 · 总结与行动项",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句：Let me recap what we agreed on.",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用英语复述最近一次真实会议的 3 个行动项。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：录音检查：是否说清了谁、做什么、何时完成。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把 16 句句型整体过一遍，标出最不熟的 3 句加练。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；16 句脱稿测试，通过几句记几句。"
           ],
           "notes": [
-            "\u719F\u6089\u7684\u680F\u76EE\u7528 1.25 \u500D\u901F\u80FD\u542C\u61C2\u5927\u610F\uFF0C\u8BCD\u6C47\u91CF\u590D\u6D4B\u6709\u53EF\u89C1\u589E\u957F\u3002"
+            "熟悉的栏目用 1.25 倍速能听懂大意，词汇量复测有可见增长。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 18 \u5468 \xB7 4/19 \u2013 4/25 \xB7 1.25 \u500D\u901F",
+          "title": "第 18 周 · 4/19 – 4/25 · 1.25 倍速",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u5E38\u542C\u7684\u680F\u76EE\u8C03\u5230 1.25 \u500D\u901F\u542C\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9010\u53E5\u7CBE\u542C\u4E00\u6BB5\u63D0\u901F\u540E\u7684\u6750\u6599\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5BF9\u6BD4\u5E38\u901F\uFF0C\u8BB0\u5F55\u542C\u61C2\u6BD4\u4F8B\u7684\u53D8\u5316\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A1.25 \u500D\u901F\u6CDB\u542C 2 \u671F\u8282\u76EE\uFF0C\u53EA\u6293\u4E3B\u65E8\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u9009 1 \u671F\u65B0\u64AD\u5BA2\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 19 \u5468 \xB7 4/26 \u2013 5/2 \xB7 \u6CDB\u542C\u7EC3\u4E3B\u65E8",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u542C\u4E00\u671F\u65B0\u64AD\u5BA2\uFF0C\u53EA\u6293\u4E3B\u65E8\u4E0D\u9010\u53E5\u62A0\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528 3 \u53E5\u82F1\u6587\u8BF4\u51FA\u4E3B\u65E8\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u770B\u6587\u672C\u6838\u5BF9\u4E3B\u65E8\u662F\u5426\u6293\u5BF9\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u542C 1 \u671F\uFF0C\u4E3B\u65E8\u8BF4\u5230 5 \u53E5\u5E76\u5F55\u97F3\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u6293\u9519\u4E3B\u65E8\u7684\u5730\u65B9\u91CD\u542C\u4E00\u904D\u627E\u539F\u56E0\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：把常听的栏目调到 1.25 倍速听。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：逐句精听一段提速后的材料。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：对比常速，记录听懂比例的变化。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：1.25 倍速泛听 2 期节目，只抓主旨。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：选 1 期新播客。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 20 \u5468 \xB7 5/3 \u2013 5/9 \xB7 \u771F\u5B9E\u8BED\u901F\u6750\u6599",
+          "title": "第 19 周 · 4/26 – 5/2 · 泛听练主旨",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u627E\u4E00\u6BB5\u771F\u5B9E\u4F1A\u8BAE\u6216\u8BBF\u8C08\u89C6\u9891\uFF08\u5E26\u5B57\u5E55\uFF09\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7B2C\u4E00\u904D\u65E0\u5B57\u5E55\u542C\uFF0C\u7B2C\u4E8C\u904D\u5E26\u5B57\u5E55\u6838\u5BF9\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u771F\u5B9E\u8BED\u901F\u4E0B\u7684\u4E3B\u8981\u969C\u788D\u662F\u4EC0\u4E48\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u540C\u4E00\u6BB5\u89C6\u9891\u518D\u542C\u4E00\u904D\uFF0C\u770B\u969C\u788D\u70B9\u662F\u5426\u51CF\u5C11\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u627E\u51FA\u7B2C 18 \u5468\u542C\u8FC7\u7684\u6750\u6599\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：听一期新播客，只抓主旨不逐句抠。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用 3 句英文说出主旨。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：看文本核对主旨是否抓对。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：再听 1 期，主旨说到 5 句并录音。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把抓错主旨的地方重听一遍找原因。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 21 \u5468 \xB7 5/10 \u2013 5/16 \xB7 \u534A\u5E74\u542C\u529B\u590D\u76D8",
+          "title": "第 20 周 · 5/3 – 5/9 · 真实语速材料",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u91CD\u542C\u7B2C 18 \u5468\u7684\u6750\u6599\uFF0C\u611F\u53D7\u8FDB\u6B65\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u6D4B\u4E00\u6B21\u8BCD\u6C47\u91CF\uFF08\u6247\u8D1D\u9605\u8BFB+\u542C\u529B\uFF09\uFF0C\u5BF9\u6BD4\u7B2C 1 \u5468\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u534A\u5E74\u5C0F\u7ED3\uFF1A\u628A\u542C\u61C2\u6BD4\u4F8B\u3001\u8BCD\u6C47\u91CF\u4E24\u4E2A\u6570\u5B57\u5199\u8FDB\u8BB0\u5F55\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6574\u7406\u534A\u5E74\u6765\u7684\u5F55\u97F3\uFF0C\u6311 3 \u4E2A\u91CC\u7A0B\u7891\u5B58\u6863\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u5B9A\u4E0B\u4E0B\u534A\u5E74\u542C\u529B\u76EE\u6807\uFF08\u5982 1.25 \u500D\u901F\u542C\u61C2 8 \u6210\uFF09\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：找一段真实会议或访谈视频（带字幕）。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：第一遍无字幕听，第二遍带字幕核对。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录真实语速下的主要障碍是什么。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：同一段视频再听一遍，看障碍点是否减少。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：找出第 18 周听过的材料。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 21 周 · 5/10 – 5/16 · 半年听力复盘",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：重听第 18 周的材料，感受进步。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：再测一次词汇量（扇贝阅读+听力），对比第 1 周。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：半年小结：把听懂比例、词汇量两个数字写进记录。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：整理半年来的录音，挑 3 个里程碑存档。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；定下下半年听力目标（如 1.25 倍速听懂 8 成）。"
           ],
           "notes": [
-            "\u7528 AI \u8BED\u97F3\u5BF9\u8BDD\u5B8C\u6574\u6A21\u62DF\u6D77\u5916\u5BA2\u6237\u4F1A\u8BAE\uFF0C\u5728\u4F1A\u4E0A\u8BF4\u51FA\u7B2C\u4E00\u53E5\u8BDD\u3002"
+            "用 AI 语音对话完整模拟海外客户会议，在会上说出第一句话。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 22 \u5468 \xB7 5/17 \u2013 5/23 \xB7 AI \u6A21\u62DF\u4F1A\u8BAE",
+          "title": "第 22 周 · 5/17 – 5/23 · AI 模拟会议",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6253\u5F00 AI \u8BED\u97F3\u5BF9\u8BDD\uFF08\u8C46\u5305\u6216 ChatGPT \u8BED\u97F3\u6A21\u5F0F\uFF09\uFF0C\u8BA9\u5B83\u626E\u6F14\u6D77\u5916\u5BA2\u6237\uFF0C\u5F00\u4E00\u573A\u9879\u76EE\u4F8B\u4F1A\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4F1A\u8BAE\u4E2D\u8BB0\u4E0B 5 \u4E2A\u542C\u5230\u7684\u5173\u952E\u8BCD\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u82F1\u6587\u5199 5 \u884C\u4F1A\u8BAE\u7EAA\u8981\uFF0C\u8BF7\u540C\u4E8B\u6216 AI \u5E2E\u5FD9\u6539\u9519\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u6539\u9519\u540E\u7684\u7EAA\u8981\u91CD\u8BFB 2 \u904D\uFF0C\u6458\u5F55 3 \u4E2A\u597D\u7528\u8868\u8FBE\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u60F3\u597D AI \u5BF9\u8BDD\u8981\u7EC3\u7684\u573A\u666F\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：打开 AI 语音对话（豆包或 ChatGPT 语音模式），让它扮演海外客户，开一场项目例会。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：会议中记下 5 个听到的关键词。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：用英文写 5 行会议纪要，请同事或 AI 帮忙改错。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把改错后的纪要重读 2 遍，摘录 3 个好用表达。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：想好 AI 对话要练的场景。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 23 \u5468 \xB7 5/24 \u2013 5/30 \xB7 \u5148\u542C\u540E\u6838\u5BF9",
+          "title": "第 23 周 · 5/24 – 5/30 · 先听后核对",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4E0E AI \u8BED\u97F3\u5BF9\u8BDD 10 \u5206\u949F\uFF0C\u5168\u7A0B\u5FCD\u4F4F\u4E0D\u5F00\u7FFB\u8BD1\u8F6F\u4EF6\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5BF9\u8BDD\u7ED3\u675F\u540E\uFF0C\u53EA\u7528\u6587\u5B57\u7FFB\u8BD1\u6838\u5BF9\u6CA1\u628A\u63E1\u7684 2 \u4E2A\u70B9\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\uFF1A\u9760\u81EA\u5DF1\u542C\u61C2\u4E86\u51E0\u6210\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u6765\u4E00\u573A 10 \u5206\u949F AI \u5BF9\u8BDD\uFF0C\u76EE\u6807\u542C\u61C2\u6BD4\u4F8B\u6BD4\u5468\u4E09\u9AD8\u534A\u6210\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u672C\u5468\u6838\u5BF9\u7684 2 \u4E2A\u70B9\u6574\u7406\u6210\u7B14\u8BB0\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：与 AI 语音对话 10 分钟，全程忍住不开翻译软件。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：对话结束后，只用文字翻译核对没把握的 2 个点。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录：靠自己听懂了几成。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：再来一场 10 分钟 AI 对话，目标听懂比例比周三高半成。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把本周核对的 2 个点整理成笔记。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 24 \u5468 \xB7 5/31 \u2013 6/6 \xB7 \u5F00\u53E3\u7B2C\u4E00\u53E5",
+          "title": "第 24 周 · 5/31 – 6/6 · 开口第一句",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907\u4E00\u53E5\u4F1A\u4E0A\u5FC5\u8BF4\u7684\u8BDD\uFF0C\u5982\u81EA\u6211\u4ECB\u7ECD\u6216\u4E00\u4E2A\u786E\u8BA4\u9879\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5BF9\u7740\u955C\u5B50\u6216 AI \u5BF9\u8BDD\u7EC3 10 \u904D\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5728 AI \u6A21\u62DF\u4F1A\u8BAE\u4E2D\u8BF4\u51FA\u8FD9\u53E5\u8BDD\uFF0C\u786E\u8BA4\u5BF9\u65B9\u542C\u61C2\u4E86\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u8FD9\u53E5\u8BDD\u6362 3 \u79CD\u8BF4\u6CD5\uFF0C\u5404\u7EC3 5 \u904D\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u5217\u51FA\u5B9E\u6218\u4E2D\u542C\u4E0D\u61C2\u7684\u573A\u666F\u7D20\u6750\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：准备一句会上必说的话，如自我介绍或一个确认项。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：对着镜子或 AI 对话练 10 遍。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：在 AI 模拟会议中说出这句话，确认对方听懂了。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把这句话换 3 种说法，各练 5 遍。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：列出实战中听不懂的场景素材。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 25 \u5468 \xB7 6/7 \u2013 6/13 \xB7 \u5B9E\u6218\u590D\u76D8",
+          "title": "第 25 周 · 6/7 – 6/13 · 实战复盘",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6574\u7406\u5B9E\u6218\u4E2D\u542C\u4E0D\u61C2\u7684 3 \u7C7B\u573A\u666F\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9\u6700\u75DB\u7684\u4E00\u7C7B\u627E\u6750\u6599\u52A0\u7EC3\u4E00\u5468\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\uFF1A\u7FFB\u8BD1\u8F6F\u4EF6\u4F9D\u8D56\u5EA6\u548C\u534A\u5E74\u524D\u76F8\u6BD4\u7684\u53D8\u5316\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9\u6700\u75DB\u573A\u666F\u518D\u505A 1 \u6B21 AI \u4E13\u9879\u5BF9\u8BDD\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u5BF9\u6BD4\u7B2C 22 \u5468\uFF0C\u5199\u4E0B 3 \u6761\u8FDB\u6B65\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：整理实战中听不懂的 3 类场景。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：针对最痛的一类找材料加练一周。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录：翻译软件依赖度和半年前相比的变化。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：针对最痛场景再做 1 次 AI 专项对话。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；对比第 22 周，写下 3 条进步。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 26 \u5468 \xB7 6/14 \u2013 6/20 \xB7 \u5B63\u5EA6\u7559\u767D",
+          "title": "第 26 周 · 6/14 – 6/20 · 季度留白",
           "todos": [],
           "notes": [
-            "\u672C\u5468\u6574\u5468\u7559\u767D\uFF0C\u53EA\u4FDD\u6301\u6BCF\u5929 15 \u5206\u949F\u5355\u8BCD\u4E0D\u65AD\u7EBF\u3002\u82E5\u6709\u7CBE\u529B\uFF0C\u56DE\u542C\u4E00\u6B21\u6708\u521D\u7684\u5F55\u97F3\uFF0C\u611F\u53D7\u8FDB\u6B65\u3002",
-            "\u56FA\u5B9A\u6BCF\u5468 1 \u8282\u8BFE\uFF0C\u80FD\u8131\u7A3F\u505A 1 \u5206\u949F\u81EA\u6211\u4ECB\u7ECD\u548C 2 \u5206\u949F\u9879\u76EE\u4ECB\u7ECD\u3002"
+            "本周整周留白，只保持每天 15 分钟单词不断线。若有精力，回听一次月初的录音，感受进步。",
+            "固定每周 1 节课，能脱稿做 1 分钟自我介绍和 2 分钟项目介绍。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 27 \u5468 \xB7 6/21 \u2013 6/27 \xB7 \u9009\u597D\u5E73\u53F0\u548C\u8001\u5E08",
+          "title": "第 27 周 · 6/21 – 6/27 · 选好平台和老师",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5728 italki\u3001Cambly\u3001Preply\u3001\u963F\u5361\u7D22/51Talk \u4E2D\u9009 2 \u4E2A\u6CE8\u518C\uFF0C\u770B 3 \u4F4D\u5546\u52A1\u82F1\u8BED\u65B9\u5411\u8001\u5E08\u7684\u7B80\u4ECB\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EA6\u7B2C\u4E00\u8282\u8BD5\u542C\u8BFE\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u8BD5\u8BFE\u611F\u53D7\uFF0C\u51B3\u5B9A\u662F\u5426\u56FA\u5B9A\u8FD9\u4F4D\u8001\u5E08\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u7EA6 1 \u4F4D\u5907\u9009\u8001\u5E08\u8BD5\u542C\u8BFE\uFF0C\u5BF9\u6BD4\u4E24\u4F4D\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u786E\u5B9A\u56FA\u5B9A\u8001\u5E08\u548C\u6BCF\u5468\u4E0A\u8BFE\u65F6\u95F4\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 28 \u5468 \xB7 6/28 \u2013 7/4 \xB7 \u81EA\u6211\u4ECB\u7ECD",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5199 1 \u5206\u949F\u82F1\u6587\u81EA\u6211\u4ECB\u7ECD\uFF1A\u804C\u4F4D\u3001\u9879\u76EE\u7ECF\u9A8C\u3001\u8D1F\u8D23\u4EC0\u4E48\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u5230\u8131\u7A3F\uFF0C\u8BFE\u524D\u53D1\u7ED9\u8001\u5E08\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BFE\u4E0A\u7528\u4E00\u6B21\uFF0C\u8BB0\u4E0B\u8001\u5E08\u7EA0\u6B63\u7684 3 \u5904\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u8001\u5E08\u7EA0\u6B63\u7684 3 \u5904\u5404\u7EC3 10 \u904D\uFF0C\u91CD\u5F55\u81EA\u6211\u4ECB\u7ECD\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u8D77\u8349 2 \u5206\u949F\u9879\u76EE\u4ECB\u7ECD\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：在 italki、Cambly、Preply、阿卡索/51Talk 中选 2 个注册，看 3 位商务英语方向老师的简介。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：约第一节试听课。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录试课感受，决定是否固定这位老师。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：再约 1 位备选老师试听课，对比两位。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；确定固定老师和每周上课时间。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 29 \u5468 \xB7 7/5 \u2013 7/11 \xB7 \u4ECB\u7ECD\u9879\u76EE",
+          "title": "第 28 周 · 6/28 – 7/4 · 自我介绍",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5199 2 \u5206\u949F\u82F1\u6587\u9879\u76EE\u4ECB\u7ECD\uFF1A\u89C4\u6A21\u3001\u4F60\u7684\u89D2\u8272\u3001\u6700\u5927\u7684\u6311\u6218\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u719F\uFF0C\u5E76\u51C6\u5907 2 \u4E2A\u53EF\u80FD\u88AB\u8FFD\u95EE\u7684\u95EE\u9898\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BFE\u4E0A\u8BB2\u4E00\u904D\uFF0C\u8BB0\u5F55\u5361\u58F3\u7684\u5730\u65B9\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BA9 AI \u5C31\u4F60\u7684\u9879\u76EE\u4ECB\u7ECD\u8FFD\u95EE 5 \u4E2A\u95EE\u9898\uFF0C\u53E3\u5934\u56DE\u7B54\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u5361\u58F3\u5904\u5199\u6210\u53E5\u5B50\u7EC3 3 \u904D\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：写 1 分钟英文自我介绍：职位、项目经验、负责什么。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：练到脱稿，课前发给老师。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：课上用一次，记下老师纠正的 3 处。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把老师纠正的 3 处各练 10 遍，重录自我介绍。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：起草 2 分钟项目介绍。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 30 \u5468 \xB7 7/12 \u2013 7/18 \xB7 \u56FA\u5B9A\u8282\u594F",
+          "title": "第 29 周 · 7/5 – 7/11 · 介绍项目",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B9A\u4E0B\u6BCF\u5468\u56FA\u5B9A\u4E0A\u8BFE\u65F6\u95F4\uFF0C\u4F18\u5148\u5468\u672B\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BFE\u524D 10 \u5206\u949F\u51C6\u5907\u672C\u5468\u8BDD\u9898\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u5DF2\u4E0A\u8BFE\u65F6\u6570\u548C\u6700\u660E\u663E\u7684\u4E00\u4E2A\u8FDB\u6B65\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5916\u6559\u8BFE\uFF08\u56FA\u5B9A\u65F6\u6BB5\uFF09+ \u8BFE\u540E 10 \u5206\u949F\u6574\u7406\u7B14\u8BB0\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\uFF1A\u628A\u6700\u8FD1\u4E00\u4EFD\u5468\u62A5\u7FFB\u6210\u82F1\u6587\u521D\u7A3F\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：写 2 分钟英文项目介绍：规模、你的角色、最大的挑战。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：练熟，并准备 2 个可能被追问的问题。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：课上讲一遍，记录卡壳的地方。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：让 AI 就你的项目介绍追问 5 个问题，口头回答。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把卡壳处写成句子练 3 遍。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 30 周 · 7/12 – 7/18 · 固定节奏",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：定下每周固定上课时间，优先周末。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：课前 10 分钟准备本周话题。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录已上课时数和最明显的一个进步。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：外教课（固定时段）+ 课后 10 分钟整理笔记。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周：把最近一份周报翻成英文初稿。"
           ],
           "notes": [
-            "\u80FD\u7528\u82F1\u8BED\u62A5\u8FDB\u5EA6\u3001\u8BB2\u98CE\u9669\u3001\u8C08\u53D8\u66F4\uFF0C\u5404\u8BF4 1 \u5206\u949F\u4E0D\u51B7\u573A\u3002"
+            "能用英语报进度、讲风险、谈变更，各说 1 分钟不冷场。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 31 \u5468 \xB7 7/19 \u2013 7/25 \xB7 \u62A5\u8FDB\u5EA6",
+          "title": "第 31 周 · 7/19 – 7/25 · 报进度",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u6700\u8FD1\u4E00\u4EFD\u5468\u62A5\u7FFB\u6210 5 \u53E5\u82F1\u6587\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u8BF4 1 \u5206\u949F\u8FDB\u5EA6\u6C47\u62A5\uFF1A\u73B0\u72B6\u3001\u98CE\u9669\u3001\u4E0B\u4E00\u6B65\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5728\u5916\u6559\u8BFE\u6216 AI \u5BF9\u8BDD\u4E2D\u6F14\u7EC3\u4E00\u6B21\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5916\u6559\u8BFE\u4E0A\u7528 1 \u5206\u949F\u8FDB\u5EA6\u6C47\u62A5\u5F00\u573A\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u5468\u62A5\u82F1\u6587\u7248\u5B58\u6863\u4E3A\u6A21\u677F\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 32 \u5468 \xB7 7/26 \u2013 8/1 \xB7 \u8BB2\u98CE\u9669",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\uFF1AThis change may affect... / The main risk is...",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u5728\u624B\u9879\u76EE\u9020 3 \u4E2A\u771F\u5B9E\u98CE\u9669\u53E5\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u5411\u6D77\u5916\u5BA2\u6237\u8BF4\u660E\u4E00\u4E2A\u98CE\u9669\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\uFF1A\u5411\u5BA2\u6237\u8BB2\u6E05\u4E00\u4E2A\u98CE\u9669\uFF0C\u5E76\u56DE\u7B54 2 \u4E2A\u8FFD\u95EE\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\u7684\u53D8\u66F4\u8BDD\u672F\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：把最近一份周报翻成 5 句英文。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：练说 1 分钟进度汇报：现状、风险、下一步。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：在外教课或 AI 对话中演练一次。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：外教课上用 1 分钟进度汇报开场。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把周报英文版存档为模板。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 33 \u5468 \xB7 8/2 \u2013 8/8 \xB7 \u8C08\u53D8\u66F4",
+          "title": "第 32 周 · 7/26 – 8/1 · 讲风险",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\uFF1Ain scope / out of scope / change request\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u4E00\u4E2A\u771F\u5B9E\u53D8\u66F4\u5199\u6210 5 \u53E5\u82F1\u6587\u8BF4\u660E\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u4E0E\u5BA2\u6237\u786E\u8BA4\u53D8\u66F4\u8303\u56F4\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A 5 \u53E5\u53D8\u66F4\u8BF4\u660E\u7EC3\u5230\u8131\u7A3F\uFF0C\u5F55\u97F3\u68C0\u67E5\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406 in scope / out of scope \u5404 2 \u4E2A\u5B9E\u4F8B\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句：This change may affect... / The main risk is...",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用在手项目造 3 个真实风险句。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：模拟向海外客户说明一个风险。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟：向客户讲清一个风险，并回答 2 个追问。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周的变更话术。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 34 \u5468 \xB7 8/9 \u2013 8/15 \xB7 \u53E3\u8BED\u590D\u76D8",
+          "title": "第 33 周 · 8/2 – 8/8 · 谈变更",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u56DE\u542C\u672C\u6708\u5F55\u97F3\uFF0C\u627E 3 \u4E2A\u9AD8\u9891\u9519\u8BEF\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9\u6BCF\u4E2A\u9519\u8BEF\u5404\u7EC3 5 \u904D\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6D4B\u4E00\u6B21\u8BCD\u6C47\u91CF\uFF0C\u8BB0\u5F55\u6570\u5B57\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A3 \u4E2A\u9AD8\u9891\u9519\u8BEF\u5404\u9020 2 \u4E2A\u6B63\u786E\u53E5\uFF0C\u7EC3 5 \u904D\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u8BCD\u6C47\u91CF\u590D\u6D4B\u5BF9\u6BD4\u4E0A\u5B63\u5EA6\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句：in scope / out of scope / change request。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：把一个真实变更写成 5 句英文说明。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：模拟与客户确认变更范围。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把 5 句变更说明练到脱稿，录音检查。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；整理 in scope / out of scope 各 2 个实例。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 34 周 · 8/9 – 8/15 · 口语复盘",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：回听本月录音，找 3 个高频错误。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：针对每个错误各练 5 遍。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：测一次词汇量，记录数字。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：3 个高频错误各造 2 个正确句，练 5 遍。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；词汇量复测对比上季度。"
           ],
           "notes": [
-            "\u4E0E\u5916\u6559\u5B8C\u6574\u6A21\u62DF\u4E3B\u6301\u4E00\u6B21 15 \u5206\u949F\u4F1A\u8BAE\uFF1A\u5F00\u573A\u3001\u63A8\u8FDB\u3001\u603B\u7ED3\u3002"
+            "与外教完整模拟主持一次 15 分钟会议：开场、推进、总结。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 35 \u5468 \xB7 8/16 \u2013 8/22 \xB7 \u4E3B\u6301\u5F00\u573A",
+          "title": "第 35 周 · 8/16 – 8/22 · 主持开场",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5199\u4E00\u4EFD 15 \u5206\u949F\u82F1\u6587\u4F1A\u8BAE\u8BAE\u7A0B\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u5F00\u573A\u52A0\u4ECB\u7ECD\u8BAE\u7A0B\uFF0C\u5171 2 \u5206\u949F\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4E0E\u5916\u6559\u6A21\u62DF\uFF1A\u7531\u4F60\u4E3B\u6301\u5F00\u573A\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5F00\u573A\u52A0\u8BAE\u7A0B\u8FDE\u5F55 3 \u904D\uFF0C\u6311\u6700\u597D\u7684\u4E00\u7248\u5B58\u6863\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468 4 \u53E5\u63A8\u8FDB\u53E5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：写一份 15 分钟英文会议议程。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：练开场加介绍议程，共 2 分钟。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：与外教模拟：由你主持开场。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：开场加议程连录 3 遍，挑最好的一版存档。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周 4 句推进句。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 36 \u5468 \xB7 8/23 \u2013 8/29 \xB7 \u63A8\u8FDB\u8BA8\u8BBA",
+          "title": "第 36 周 · 8/23 – 8/29 · 推进讨论",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 4 \u53E5\uFF1AAny comments? / Let's move on to the next item.",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u8BA8\u8BBA\u4E00\u4E2A\u771F\u5B9E\u9879\u76EE\u8BAE\u9898\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u590D\u76D8\u5F55\u97F3\uFF1A\u54EA\u91CC\u51B7\u573A\u4E86\uFF0C\u8865\u4E00\u53E5\u8FC7\u6E21\u53E5\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\u8BA8\u8BBA\uFF1A\u6545\u610F\u5236\u9020\u4E00\u6B21\u51B7\u573A\uFF0C\u7528\u8FC7\u6E21\u53E5\u6551\u56DE\u6765\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406\u4E2A\u4EBA\u8FC7\u6E21\u53E5\u6E05\u5355\uFF085 \u53E5\uFF09\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 4 句：Any comments? / Let's move on to the next item.",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：模拟讨论一个真实项目议题。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：复盘录音：哪里冷场了，补一句过渡句。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟讨论：故意制造一次冷场，用过渡句救回来。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；整理个人过渡句清单（5 句）。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 37 \u5468 \xB7 8/30 \u2013 9/5 \xB7 \u5904\u7406\u5206\u6B67",
+          "title": "第 37 周 · 8/30 – 9/5 · 处理分歧",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B66 3 \u53E5\uFF1AI see your point. However... / Can we agree on...?",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\uFF1A\u5BA2\u6237\u4E0D\u540C\u610F\u4F60\u7684\u65B9\u6848\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u590D\u76D8\u54EA\u53E5\u8BDD\u6700\u6709\u7528\uFF0C\u7EC3\u5230\u987A\u53E3\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\uFF1A\u5BA2\u6237\u8FDE\u7EED\u4E24\u6B21\u4E0D\u540C\u610F\uFF0C\u7EC3\u4E60\u7A33\u4F4F\u5E76\u63A8\u8FDB\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u6700\u6709\u7528\u7684 3 \u53E5\u518D\u7EC3\u5230\u987A\u53E3\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：学 3 句：I see your point. However... / Can we agree on...?",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：模拟：客户不同意你的方案。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：复盘哪句话最有用，练到顺口。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟：客户连续两次不同意，练习稳住并推进。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把最有用的 3 句再练到顺口。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 38 \u5468 \xB7 9/6 \u2013 9/12 \xB7 \u5B8C\u6574\u6A21\u62DF",
+          "title": "第 38 周 · 9/6 – 9/12 · 完整模拟",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907\u5B8C\u6574 15 \u5206\u949F\u4F1A\u8BAE\uFF1A\u5F00\u573A\u3001\u8BA8\u8BBA\u3001\u603B\u7ED3\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4E0E\u5916\u6559\u5B8C\u6574\u6A21\u62DF\u4E00\u6B21\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u72EC\u7ACB\u5B8C\u6210\u5EA6\uFF0C\u5217\u51FA\u8FD8\u5DEE\u7684 2 \u4EF6\u4E8B\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9488\u5BF9\u300C\u8FD8\u5DEE\u7684 2 \u4EF6\u4E8B\u300D\u5404\u505A\u4E00\u6B21\u4E13\u9879\u7EC3\u4E60\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u5BF9\u6BD4\u7B2C 35 \u5468\u5F55\u97F3\uFF0C\u5199\u8FDB\u6B65\u6E05\u5355\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：准备完整 15 分钟会议：开场、讨论、总结。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：与外教完整模拟一次。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录独立完成度，列出还差的 2 件事。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：针对「还差的 2 件事」各做一次专项练习。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；对比第 35 周录音，写进步清单。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 39 \u5468 \xB7 9/13 \u2013 9/19 \xB7 \u5B63\u5EA6\u7559\u767D",
+          "title": "第 39 周 · 9/13 – 9/19 · 季度留白",
           "todos": [],
           "notes": [
-            "\u672C\u5468\u6574\u5468\u7559\u767D\uFF0C\u53EA\u4FDD\u6301\u6BCF\u5929 15 \u5206\u949F\u5355\u8BCD\u4E0D\u65AD\u7EBF\u3002\u82E5\u6709\u7CBE\u529B\uFF0C\u56DE\u542C\u4E00\u6B21\u6708\u521D\u7684\u5F55\u97F3\uFF0C\u611F\u53D7\u8FDB\u6B65\u3002",
-            "\u5B8C\u6210\u4E00\u573A\u5168\u7A0B\u4E0D\u7528\u7FFB\u8BD1\u8F6F\u4EF6\u7684 AI \u6A21\u62DF\u4F1A\u8BAE\uFF0C\u5E76\u5199\u51FA\u82F1\u6587\u7EAA\u8981\u9A8C\u8BC1\u7406\u89E3\u3002"
+            "本周整周留白，只保持每天 15 分钟单词不断线。若有精力，回听一次月初的录音，感受进步。",
+            "完成一场全程不用翻译软件的 AI 模拟会议，并写出英文纪要验证理解。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 40 \u5468 \xB7 9/20 \u2013 9/26 \xB7 \u534A\u8131\u79BB",
+          "title": "第 40 周 · 9/20 – 9/26 · 半脱离",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\u4F1A\u8BAE\u524D 20 \u5206\u949F\u4E0D\u5F00\u7FFB\u8BD1\u8F6F\u4EF6\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u9010\u6B65\u5EF6\u957F\u5230\u6574\u573A\u4F1A\u8BAE\u7684\u4E00\u534A\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u54EA\u4E9B\u73AF\u8282\u8FD8\u79BB\u4E0D\u5F00\u7FFB\u8BD1\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6311\u6218\u4E00\u6B21 AI \u4F1A\u8BAE\u5168\u7A0B\u4E0D\u5F00\u7FFB\u8BD1\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u7ED9\u79BB\u4E0D\u5F00\u7FFB\u8BD1\u7684\u73AF\u8282\u5404\u914D\u4E00\u53E5\u5E94\u5BF9\u53E5\u578B\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 41 \u5468 \xB7 9/27 \u2013 10/3 \xB7 \u4F1A\u524D\u9884\u5224",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4F1A\u524D\u7528\u82F1\u6587\u5199 3 \u4E2A\u9884\u8BA1\u8BA8\u8BBA\u70B9\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4F1A\u540E\u6838\u5BF9\u9884\u5224\u51C6\u786E\u7387\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\uFF1A\u6709\u9884\u5224\u65F6\u542C\u61C2\u6BD4\u4F8B\u63D0\u9AD8\u4E86\u591A\u5C11\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u505A\u4E00\u6B21\u5B8C\u6574\u9884\u5224\u7EC3\u4E60\uFF1A\u5199 3 \u4E2A\u8BA8\u8BBA\u70B9 \u2192 AI \u4F1A\u8BAE \u2192 \u6838\u5BF9\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u603B\u7ED3\u9884\u5224\u7684\u7EBF\u7D22\u6765\u6E90\uFF08\u8BAE\u7A0B\u3001\u90AE\u4EF6\u3001\u4E0A\u5468\u7EAA\u8981\uFF09\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：AI 模拟会议前 20 分钟不开翻译软件。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：逐步延长到整场会议的一半。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录哪些环节还离不开翻译。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：挑战一次 AI 会议全程不开翻译。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；给离不开翻译的环节各配一句应对句型。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 42 \u5468 \xB7 10/4 \u2013 10/10 \xB7 \u6551\u573A\u53E5\u515C\u5E95",
+          "title": "第 41 周 · 9/27 – 10/3 · 会前预判",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u719F 3 \u53E5\uFF1ACould you repeat that? / Can you send it in writing?",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4F1A\u8BAE\u4E2D\u771F\u5B9E\u4F7F\u7528\u4E00\u6B21\u6551\u573A\u53E5\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u6551\u573A\u53E5\u591F\u4E0D\u591F\u7528\uFF0C\u7F3A\u54EA\u53E5\u8865\u54EA\u53E5\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\uFF1A\u8BA9 AI \u6545\u610F\u52A0\u5FEB\u8BED\u901F\uFF0C\u7528\u6551\u573A\u53E5\u5E94\u5BF9 3 \u6B21\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u8865\u9F50\u7F3A\u7684\u6551\u573A\u53E5\uFF0C\u51D1\u9F50\u4E2A\u4EBA 8 \u53E5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：会前用英文写 3 个预计讨论点。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：会后核对预判准确率。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录：有预判时听懂比例提高了多少。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：再做一次完整预判练习：写 3 个讨论点 → AI 会议 → 核对。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；总结预判的线索来源（议程、邮件、上周纪要）。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 43 \u5468 \xB7 10/11 \u2013 10/17 \xB7 \u5168\u8131\u79BB\u6D4B\u8BD5",
+          "title": "第 42 周 · 10/4 – 10/10 · 救场句兜底",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6765\u4E00\u573A 30 \u5206\u949F AI \u6A21\u62DF\u4F1A\u8BAE\uFF0C\u5168\u7A0B\u4E0D\u7528\u7FFB\u8BD1\u8F6F\u4EF6\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4F1A\u540E\u5199\u82F1\u6587\u7EAA\u8981\uFF0C\u9A8C\u8BC1\u7406\u89E3\u662F\u5426\u6B63\u786E\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u5168\u7A0B\u72EC\u7ACB\u542C\u61C2\u7684\u611F\u53D7\u4E0E\u5DEE\u8DDD\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u82F1\u6587\u7EAA\u8981\u8BF7 AI \u6539\u9519\uFF0C\u6574\u7406 3 \u4E2A\u6536\u83B7\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B63\u5EA6\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u7FFB\u8BD1\u8F6F\u4EF6\u4F9D\u8D56\u5EA6\u5BF9\u6BD4\u534A\u5E74\u524D\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：练熟 3 句：Could you repeat that? / Can you send it in writing?",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：会议中真实使用一次救场句。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录救场句够不够用，缺哪句补哪句。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟：让 AI 故意加快语速，用救场句应对 3 次。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；补齐缺的救场句，凑齐个人 8 句。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 43 周 · 10/11 – 10/17 · 全脱离测试",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：来一场 30 分钟 AI 模拟会议，全程不用翻译软件。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：会后写英文纪要，验证理解是否正确。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录全程独立听懂的感受与差距。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把英文纪要请 AI 改错，整理 3 个收获。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：季度复盘填记录；翻译软件依赖度对比半年前。"
           ],
           "notes": [
-            "\u9879\u76EE\u542F\u52A8\u3001\u4F8B\u4F1A\u3001\u53D8\u66F4\u9A8C\u6536\u3001\u7A81\u53D1\u6C9F\u901A\u56DB\u7C7B\u573A\u666F\u5404\u5B9E\u6218\u6216\u6A21\u62DF\u4E00\u6B21\u3002"
+            "项目启动、例会、变更验收、突发沟通四类场景各实战或模拟一次。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 44 \u5468 \xB7 10/18 \u2013 10/24 \xB7 \u9879\u76EE\u542F\u52A8\u4F1A",
+          "title": "第 44 周 · 10/18 – 10/24 · 项目启动会",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5199 kickoff \u82F1\u6587\u5F00\u573A\u767D\u548C\u8BAE\u7A0B\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7EC3\u8BF4\u9879\u76EE\u76EE\u6807\u4E0E\u5206\u5DE5\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u6216\u5B9E\u6218\u4E00\u6B21 kickoff\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1Akickoff \u5F00\u573A\u767D\u8FDE\u8BF4 3 \u904D\u5F55\u97F3\uFF0C\u6311\u4E00\u7248\u5B58\u6863\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\u7684\u5468\u62A5\u6A21\u677F\u3002"
-          ],
-          "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
-        },
-        {
-          "title": "\u7B2C 45 \u5468 \xB7 10/25 \u2013 10/31 \xB7 \u4F8B\u4F1A\u6C47\u62A5",
-          "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907 5 \u53E5\u4EE5\u5185\u7684\u82F1\u6587\u5468\u62A5\u6A21\u677F\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u6A21\u677F\u6C47\u62A5\u4E00\u6B21\u771F\u5B9E\u8FDB\u5EA6\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u6A21\u677F\u591F\u4E0D\u591F\u7528\uFF0C\u8865\u4E00\u53E5\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u6A21\u677F\u53E3\u5934\u6C47\u62A5 2 \u6B21\uFF0C\u63A7\u5236\u5728 2 \u5206\u949F\u5185\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u628A\u6A21\u677F\u8865\u5230 6 \u53E5\u5907\u7528\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：写 kickoff 英文开场白和议程。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：练说项目目标与分工。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：模拟或实战一次 kickoff。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：kickoff 开场白连说 3 遍录音，挑一版存档。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周的周报模板。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 46 \u5468 \xB7 11/1 \u2013 11/7 \xB7 \u53D8\u66F4\u4E0E\u9A8C\u6536",
+          "title": "第 45 周 · 10/25 – 10/31 · 例会汇报",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907\u53D8\u66F4\u786E\u8BA4\u7684\u82F1\u6587\u90AE\u4EF6\u6A21\u677F\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907\u9A8C\u6536\u786E\u8BA4\u5E38\u7528 3 \u53E5\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5728\u771F\u5B9E\u573A\u666F\u7528\u4E00\u4E2A\u6A21\u677F\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A\u53D8\u66F4\u90AE\u4EF6\u6A21\u677F\u6539\u6210\u81EA\u5DF1\u9879\u76EE\u7684\u7248\u672C\uFF0C\u5B58\u6863\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u9884\u4E60\u4E0B\u5468\u7684\u5E94\u6025\u53E5\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：准备 5 句以内的英文周报模板。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：用模板汇报一次真实进度。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录模板够不够用，补一句。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：用模板口头汇报 2 次，控制在 2 分钟内。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；把模板补到 6 句备用。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 47 \u5468 \xB7 11/8 \u2013 11/14 \xB7 \u7A81\u53D1\u6C9F\u901A",
+          "title": "第 46 周 · 11/1 – 11/7 · 变更与验收",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u51C6\u5907 3 \u53E5\u5E94\u6025\u53E5\uFF1A\u6389\u7EBF\u3001\u9700\u8981\u4E66\u9762\u786E\u8BA4\u3001\u7A0D\u540E\u56DE\u590D\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6A21\u62DF\u4E00\u6B21\u5BA2\u6237\u4E34\u65F6\u6765\u7535\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u5E94\u6025\u573A\u666F\u8FD8\u7F3A\u4EC0\u4E48\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1AAI \u6A21\u62DF\uFF1A\u5BA2\u6237\u4E34\u65F6\u6765\u7535\u8FFD\u95EE\u8FDB\u5EA6\uFF0C\u7EC3\u5E94\u6025\u56DE\u5E94\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406\u4E2A\u4EBA\u5E94\u6025\u53E5\u5361\u7247\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：准备变更确认的英文邮件模板。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：准备验收确认常用 3 句。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：在真实场景用一个模板。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把变更邮件模板改成自己项目的版本，存档。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；预习下周的应急句。"
+          ],
+          "notes": [],
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
+        },
+        {
+          "title": "第 47 周 · 11/8 – 11/14 · 突发沟通",
+          "todos": [
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：准备 3 句应急句：掉线、需要书面确认、稍后回复。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：模拟一次客户临时来电。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录应急场景还缺什么。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：AI 模拟：客户临时来电追问进度，练应急回应。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；整理个人应急句卡片。"
           ],
           "notes": [
-            "\u62FF\u5230\u4E00\u4E2A\u53EF\u91CF\u5316\u6210\u7EE9\uFF0C\u6C47\u603B\u5168\u5E74\u56DB\u4E2A\u6570\u5B57\uFF0C\u5B9A\u4E0B\u7B2C\u4E8C\u5E74\u76EE\u6807\u3002"
+            "拿到一个可量化成绩，汇总全年四个数字，定下第二年目标。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 48 \u5468 \xB7 11/15 \u2013 11/21 \xB7 \u6A21\u62DF\u6D4B\u8BD5",
+          "title": "第 48 周 · 11/15 – 11/21 · 模拟测试",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u505A\u4E00\u5957 TOEIC \u542C\u529B\u6A21\u62DF\u9898\uFF08\u7F51\u4E0A\u6709\u514D\u8D39\u8D44\u6E90\uFF09\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5206\u6790\u9519\u9898\u96C6\u4E2D\u5728\u54EA\u7C7B\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8BB0\u5F55\u5206\u6570\uFF0C\u5BF9\u6BD4\u5E74\u521D\u6C34\u5E73\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u518D\u505A\u534A\u5957\u542C\u529B\u6A21\u62DF\uFF0C\u5DE9\u56FA\u9519\u9898\u7C7B\u578B\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u6574\u7406\u9519\u9898\u672C\uFF1A3 \u7C7B\u5F31\u9879\u5404\u627E 1 \u4E2A\u5BF9\u7B56\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：做一套 TOEIC 听力模拟题（网上有免费资源）。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：分析错题集中在哪类。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：记录分数，对比年初水平。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：再做半套听力模拟，巩固错题类型。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；整理错题本：3 类弱项各找 1 个对策。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 49 \u5468 \xB7 11/22 \u2013 11/28 \xB7 \u62A5\u540D\u6B63\u5F0F\u8003\u8BD5",
+          "title": "第 49 周 · 11/22 – 11/28 · 报名正式考试",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u4E86\u89E3 TOEIC \u62A5\u540D\u6D41\u7A0B\u548C\u6700\u8FD1\u8003\u671F\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u62A5\u540D\u6216\u5B9A\u4E0B\u8003\u8BD5\u65E5\u671F\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5236\u5B9A\u8003\u524D 3 \u5468\u51B2\u523A\u5B89\u6392\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6309\u51B2\u523A\u5B89\u6392\u505A\u7B2C 1 \u5957\u771F\u9898\u8282\u9009\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u5217\u4E00\u4EFD\u8003\u8BD5\u7528\u54C1\u548C\u6D41\u7A0B\u6E05\u5355\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：了解 TOEIC 报名流程和最近考期。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：报名或定下考试日期。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：制定考前 3 周冲刺安排。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：按冲刺安排做第 1 套真题节选。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；列一份考试用品和流程清单。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 50 \u5468 \xB7 11/29 \u2013 12/5 \xB7 \u8003\u524D\u51B2\u523A",
+          "title": "第 50 周 · 11/29 – 12/5 · 考前冲刺",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u505A\u4E00\u5957\u542C\u529B\u771F\u9898\u8282\u9009\uFF0C\u8BA1\u65F6\u5B8C\u6210\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u53E3\u8BED\u4FDD\u6301\uFF1A\u4E00\u8282\u8BFE\u6216\u4E00\u6B21\u6A21\u62DF\u4F1A\u8BAE\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u8C03\u6574\u4F5C\u606F\uFF0C\u4FDD\u6301\u72B6\u6001\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5B8C\u6574\u8BA1\u65F6\u505A 1 \u5957\u542C\u529B\u771F\u9898\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u5206\u6790\u771F\u9898\u9519\u9898\uFF0C\u6700\u540E\u8FC7\u4E00\u904D\u5F31\u9879\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：做一套听力真题节选，计时完成。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：口语保持：一节课或一次模拟会议。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：调整作息，保持状态。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：完整计时做 1 套听力真题。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；分析真题错题，最后过一遍弱项。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 51 \u5468 \xB7 12/6 \u2013 12/12 \xB7 \u5E74\u5EA6\u76D8\u70B9",
+          "title": "第 51 周 · 12/6 – 12/12 · 年度盘点",
           "todos": [
-            "\u5468\u4E00 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E00 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u6C47\u603B\u56DB\u4E2A\u5B63\u5EA6\u6570\u5B57\uFF1A\u8BCD\u6C47\u91CF\u3001\u542C\u61C2\u6BD4\u4F8B\u3001\u8BFE\u8282\u6570\u3001\u8003\u8BD5\u5206\u3002",
-            "\u5468\u4E09 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E09 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5199\u4E0B\u7B2C\u4E8C\u5E74\u76EE\u6807\uFF1A\u72EC\u7ACB\u8D1F\u8D23\u6D77\u5916\u9879\u76EE\u4F8B\u4F1A\u3002",
-            "\u5468\u4E94 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u4E94 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u7528\u82F1\u8BED\u5199 5 \u53E5\u5E74\u5EA6\u603B\u7ED3\u3002",
-            "\u5468\u516D \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u516D \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u628A 5 \u53E5\u5E74\u5EA6\u603B\u7ED3\u7EC3\u5230\u80FD\u8131\u7A3F\u8BF4\u51FA\u3002",
-            "\u5468\u65E5 \xB7 \u5355\u8BCD\uFF0815 \u5206\u949F\uFF09\uFF1A\u6247\u8D1D\u65B0\u8BCD 10 \u4E2A + \u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\u91CF\uFF09",
-            "\u5468\u65E5 \xB7 \u4E3B\u4EFB\u52A1\uFF0815 \u5206\u949F\uFF09\uFF1A\u5468\u590D\u76D8\u586B\u8BB0\u5F55\uFF1B\u548C AI \u505A\u4E00\u6B21\u5168\u82F1\u6587\u5E74\u5EA6\u590D\u76D8\u5BF9\u8BDD\u3002"
+            "周一 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周一 · 主任务（15 分钟）：汇总四个季度数字：词汇量、听懂比例、课节数、考试分。",
+            "周三 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周三 · 主任务（15 分钟）：写下第二年目标：独立负责海外项目例会。",
+            "周五 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周五 · 主任务（15 分钟）：用英语写 5 句年度总结。",
+            "周六 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周六 · 主任务（15 分钟）：把 5 句年度总结练到能脱稿说出。",
+            "周日 · 单词（15 分钟）：扇贝新词 10 个 + 复习（App 自动安排复习量）",
+            "周日 · 主任务（15 分钟）：周复盘填记录；和 AI 做一次全英文年度复盘对话。"
           ],
           "notes": [],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         },
         {
-          "title": "\u7B2C 52 \u5468 \xB7 12/13 \u2013 12/19 \xB7 \u5B63\u5EA6\u7559\u767D",
+          "title": "第 52 周 · 12/13 – 12/19 · 季度留白",
           "todos": [],
           "notes": [
-            "\u672C\u5468\u6574\u5468\u7559\u767D\uFF0C\u53EA\u4FDD\u6301\u6BCF\u5929 15 \u5206\u949F\u5355\u8BCD\u4E0D\u65AD\u7EBF\u3002\u82E5\u6709\u7CBE\u529B\uFF0C\u56DE\u542C\u4E00\u6B21\u6708\u521D\u7684\u5F55\u97F3\uFF0C\u611F\u53D7\u8FDB\u6B65\u3002"
+            "本周整周留白，只保持每天 15 分钟单词不断线。若有精力，回听一次月初的录音，感受进步。"
           ],
-          "record": "\u270E \u672C\u5468\u8BB0\u5F55\uFF08\u8BCD\u6C47\u91CF/\u542C\u61C2\u6BD4\u4F8B/\u4E0A\u8BFE\u8282\u6570/\u5B9E\u6218\u60C5\u51B5\uFF09\uFF1A"
+          "record": "✎ 本周记录（词汇量/听懂比例/上课节数/实战情况）："
         }
       ];
       phrases = [
         [
-          "\u4F1A\u8BAE\u5F00\u573A",
+          "会议开场",
           "Shall we get started? First, let me quickly go through today's agenda."
         ],
         [
-          "\u6CA1\u542C\u61C2\u65F6",
+          "没听懂时",
           "Sorry, could you say that again, a bit more slowly? / Just to confirm, do you mean ...?"
         ],
         [
-          "\u9700\u8981\u4E66\u9762\u786E\u8BA4",
+          "需要书面确认",
           "Could you send that to me in writing? I want to make sure I got it right."
         ],
         [
-          "\u4E89\u53D6\u65F6\u95F4",
+          "争取时间",
           "Let me check with the team and get back to you by Friday."
         ],
         [
-          "\u603B\u7ED3\u884C\u52A8\u9879",
+          "总结行动项",
           "Let me recap what we agreed on: who does what, and by when."
         ],
         [
-          "\u8BF4\u660E\u98CE\u9669",
+          "说明风险",
           "This change may affect the release date. We will finish the assessment by Wednesday."
         ],
         [
-          "\u793C\u8C8C\u6253\u65AD",
-          "Sorry to interrupt \u2014 may I add one thing?"
+          "礼貌打断",
+          "Sorry to interrupt — may I add one thing?"
         ],
         [
-          "\u7ED3\u675F\u4F1A\u8BAE",
+          "结束会议",
           "Thanks, everyone. I'll send out the meeting notes today."
         ]
       ];
-      prep = [
-        "12/18\uFF1A\u7528\u6247\u8D1D\u5355\u8BCD\u6D4B\u8BCD\u6C47\u91CF\uFF0C\u8BB0\u4E0B\u8D77\u70B9\u6570\u5B57\uFF08\u5DF2\u5B8C\u6210\uFF1A\u9605\u8BFB 3710 / \u542C\u529B 3203\uFF09\u3002",
-        "12/19\uFF1A\u542C\u4E00\u6BB5 3 \u5206\u949F\u5E38\u901F\u82F1\u8BED\uFF08BBC 6 Minute English\uFF09\uFF0C\u4F30\u8BA1\u542C\u61C2\u51E0\u6210\uFF0C\u8BB0\u4E0B\u6570\u5B57\u3002",
-        "12/19\uFF1A\u68C0\u67E5\u6247\u8D1D\u5355\u8BCD\u8BBE\u7F6E\uFF1A\u9009\u56DB\u7EA7\u6838\u5FC3\u8BCD\u5E93\uFF0C\u6BCF\u5929 15 \u5206\u949F\u5B66\u4E60\u91CF\u3002",
-        "12/20\uFF1A\u88C5\u597D\u300C\u6BCF\u65E5\u82F1\u8BED\u542C\u529B\u300D\uFF0C\u6536\u85CF 6 Minute English \u548C ESL Pod \u4E24\u4E2A\u680F\u76EE\u3002"
-      ];
+      prepWeek = {
+        "title": "准备阶段 · 12/18 – 12/20 · 起步动作",
+        "todos": [
+          "12/18：用扇贝单词测词汇量，记下起点数字（已完成：阅读 3710 / 听力 3203）。",
+          "12/19：听一段 3 分钟常速英语（BBC 6 Minute English），估计听懂几成，记下数字。",
+          "12/19：检查扇贝单词设置：选四级核心词库，每天 15 分钟学习量。",
+          "12/20：装好「每日英语听力」，收藏 6 Minute English 和 ESL Pod 两个栏目。"
+        ],
+        "notes": [
+          "把第 1、2 周的起步动作提前到这里完成，12/21 直接进入学习节奏。"
+        ],
+        "record": "✎ 准备阶段记录（词汇量/听懂比例）：词汇量 阅读 3710 / 听力 3203（扇贝，12/18 起点基线）；听懂比例 待测"
+      };
     }
   });
 
@@ -25029,7 +25036,7 @@
     const [idx, setIdx] = useCanvasState("week", 0);
     const [done, setDone] = useCanvasState("done", {});
     const [notes, setNotes] = useCanvasState("notes", {});
-    const w = weeks[idx];
+    const w = idx < 0 ? prepWeek : weeks[idx];
     const go = (n) => {
       setIdx(n);
       setTab(0);
@@ -25040,29 +25047,32 @@
     const quarterOf = (i) => Math.floor(i / 13);
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 18, style: { maxWidth: 880, margin: "0 auto", padding: "16px 12px 32px", lineHeight: 1.65 }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 5, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "\u8F6F\u4EF6\u9879\u76EE\u7ECF\u7406\u517C\u6280\u672F\u7ECF\u7406 \xB7 \u7528\u82F1\u8BED\u542C\u8BF4\u80FD\u529B\u6253\u9020\u5DEE\u5F02\u5316\u4F18\u52BF" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H1, { children: "\u82F1\u8BED\u4E09\u5E74\u89C4\u5212 \xB7 \u7B2C\u4E00\u5E74 52 \u5468\u6267\u884C" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "\u5DE5\u4F5C\u65E5\u6BCF\u5929 30 \u5206\u949F\uFF08\u4E00\u3001\u4E09\u3001\u4E94\u3001\u516D\u3001\u65E5\uFF09\uFF0C\u7B2C 7 \u4E2A\u6708\u8D77\u5468\u672B\u52A0\u4E00\u8282\u5916\u6559\u8BFE\u3002\u54EA\u5929\u5B9E\u5728\u7D2F\u4E86\u5C31\u505C\uFF0C\u5468\u672B\u4E0D\u8865\u8BFE\uFF0C\u4E0B\u5468\u4ECE\u5F53\u5468\u4EFB\u52A1\u7EE7\u7EED\u3002" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "软件项目经理兼技术经理 · 用英语听说能力打造差异化优势" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H1, { children: "英语三年规划 · 第一年 52 周执行" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "工作日每天 30 分钟（一、三、五、六、日），第 7 个月起周末加一节外教课。哪天实在累了就停，周末不补课，下周从当周任务继续。" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Row, { wrap: true, gap: 6, children: labels.map((l, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Pill, { active: tab === i, onClick: () => setTab(i), children: l }, l)) }),
       tab === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Row, { wrap: true, gap: 8, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: !idx, onClick: () => go(idx - 1), children: "\u4E0A\u5468" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Select, { value: String(idx), options: weeks.map((x, i) => ({ value: String(i), label: x.title })), onChange: (v) => go(Number(v)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: idx === 51, onClick: () => go(idx + 1), children: "\u4E0B\u5468" })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: idx === -1, onClick: () => go(idx - 1), children: "上周" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Select, { value: String(idx), options: [{ value: "-1", label: prepWeek.title }, ...weeks.map((x, i) => ({ value: String(i), label: x.title }))], onChange: (v) => go(Number(v)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: idx === weeks.length - 1, onClick: () => go(idx + 1), children: "下周" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 4, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { size: "small", style: { color: theme2.text.link }, children: [
-            "\u7B2C ",
-            quarterOf(idx) + 1,
-            " \u5B63\u5EA6"
-          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", style: { color: theme2.text.link }, children: idx < 0 ? "准备阶段 · 起步动作" : `第 ${quarterOf(idx) + 1} 季度` }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: w.title }),
-          !isBuffer && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { tone: "secondary", children: [
-            "\u6BCF\u5929\u4E24\u4E2A\u52FE\u9009\uFF1A\u5355\u8BCD 15 \u5206\u949F + \u5F53\u65E5\u4E3B\u4EFB\u52A1 15 \u5206\u949F\u3002\u5DF2\u5B8C\u6210 ",
+          !isBuffer && idx >= 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { tone: "secondary", children: [
+            "每天两个勾选：单词 15 分钟 + 当日主任务 15 分钟。已完成 ",
             completed,
             " / ",
             w.todos.length
+          ] }),
+          !isBuffer && idx < 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { tone: "secondary", children: [
+            "起步动作共 ",
+            w.todos.length,
+            " 项，已完成 ",
+            completed,
+            " 项。完成后 12/21 直接进入第 1 周节奏。"
           ] })
         ] }),
         isBuffer ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CardBody, { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Stack, { gap: 6, children: w.notes.map((n, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: n }, i)) }) }) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Stack, { gap: 0, children: w.todos.map((t, i) => {
@@ -25071,34 +25081,40 @@
         }) }),
         w.notes.length > 0 && !isBuffer && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Stack, { gap: 4, children: w.notes.map((n, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", size: "small", children: n }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Card, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CardHeader, { children: w.record || "\u270E \u672C\u5468\u8BB0\u5F55" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CardHeader, { children: w.record || "✎ 本周记录" }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CardBody, { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 8, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(TextArea, { rows: 3, value: notes[idx] || "", onChange: (v) => setNotes((x) => ({ ...x, [idx]: v })), placeholder: "\u8BCD\u6C47\u91CF / \u542C\u61C2\u6BD4\u4F8B / \u4E0A\u8BFE\u8282\u6570 / \u5B9E\u6218\u60C5\u51B5\u3002\u53EA\u8BB0\u6570\u5B57\u548C\u4E00\u53E5\u611F\u53D7\u5373\u53EF\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "\u8BB0\u5F55\u5728\u6D4F\u89C8\u5668\u672C\u5730\u4FDD\u5B58\uFF0C\u5168\u5E74\u8BB0\u5F55\u5728\u300C52 \u5468\u8BA1\u5212\u300D\u9875\u5E95\u90E8\u6C47\u603B\u3002" })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(TextArea, { rows: 3, value: notes[idx] || "", onChange: (v) => setNotes((x) => ({ ...x, [idx]: v })), placeholder: "词汇量 / 听懂比例 / 上课节数 / 实战情况。只记数字和一句感受即可。" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "记录在浏览器本地保存，全年记录在「52 周计划」页底部汇总。" })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "\u8BED\u8A00\u5B66\u4E60\u62FC\u7684\u662F\u4E0D\u65AD\u7EBF\uFF0C\u4E0D\u662F\u5355\u65E5\u5F3A\u5EA6\u3002\u6574\u5468\u8D85\u8D1F\u8377\u65F6\u5141\u8BB8\u53EA\u505A\u5355\u8BCD\u3001\u751A\u81F3\u96F6\u4EFB\u52A1\u3002" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { size: "small", tone: "secondary", children: "语言学习拼的是不断线，不是单日强度。整周超负荷时允许只做单词、甚至零任务。" })
       ] }),
       tab === 1 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "\u7B2C\u4E00\u5E74 \xB7 52 \u5468\u6267\u884C\u8BA1\u5212" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { tone: "secondary", children: [
-          "2026/12/21 \u8D77\u3002\u6BCF 13 \u5468\u4E00\u4E2A\u5B63\u5EA6\uFF0C\u5B63\u5EA6\u672B\u4E00\u5468\u7559\u767D\u53EA\u4FDD\u6301\u5355\u8BCD\u4E0D\u65AD\u7EBF\u3002\u51C6\u5907\u9636\u6BB5\uFF1A",
-          prep.join("\uFF1B")
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "第一年 · 52 周执行计划" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "准备阶段 12/18–12/20 完成起步动作，2026/12/21 起正式执行。每 13 周一个季度，季度末一周留白只保持单词不断线。" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 4, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { weight: "semibold", style: { color: theme2.text.link }, children: "准备阶段 · 12/18 – 12/20" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Row, { wrap: true, justify: "space-between", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: prepWeek.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => go(-1), children: "打开" })
+          ] }),
+          prepWeek.notes.map((n, j) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", size: "small", children: n }, j))
         ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
         weeks.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 4, children: [
           i % 13 === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
             i > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { weight: "semibold", style: { color: theme2.text.link }, children: ["\u7B2C\u4E00\u5B63\u5EA6 \xB7 \u7CBE\u542C\u8DDF\u8BFB\u6253\u57FA\u7840", "\u7B2C\u4E8C\u5B63\u5EA6 \xB7 \u8F6C\u5411\u4F1A\u8BAE\u573A\u666F", "\u7B2C\u4E09\u5B63\u5EA6 \xB7 \u5916\u6559\u4E00\u5BF9\u4E00\u4E0A\u573A", "\u7B2C\u56DB\u5B63\u5EA6 \xB7 \u8131\u79BB\u7FFB\u8BD1\u8F6F\u4EF6\u5B9E\u6218"][i / 13] })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { weight: "semibold", style: { color: theme2.text.link }, children: ["第一季度 · 精听跟读打基础", "第二季度 · 转向会议场景", "第三季度 · 外教一对一上场", "第四季度 · 脱离翻译软件实战"][i / 13] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Row, { wrap: true, justify: "space-between", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: x.title }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => go(i), children: "\u6253\u5F00\u8FD9\u5468" })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => go(i), children: "打开这周" })
           ] }),
           x.notes.map((n, j) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", size: "small", children: n }, j))
         ] }, i)),
         Object.values(notes).some((v) => v.trim()) && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 9, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "\u6211\u7684\u5E74\u5EA6\u8BB0\u5F55" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "我的年度记录" }),
           weeks.map((x, i) => notes[i]?.trim() ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 3, children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Row, { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "ghost", onClick: () => go(i), children: x.title }) }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" }, children: notes[i] })
@@ -25106,8 +25122,8 @@
         ] })
       ] }),
       tab === 2 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "\u4E09\u5E74\u8DEF\u7EBF" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: "\u76EE\u6807\u5B9A\u4F4D\uFF1A\u5927\u9879\u76EE\u4E30\u5BCC\u7ECF\u9A8C + \u591A\u9879\u76EE\u6267\u884C\u80FD\u529B + \u987A\u7545\u7684\u6D77\u5916\u9879\u76EE\u6C9F\u901A\uFF0C\u4E09\u8005\u53E0\u52A0\u6210\u4E3A\u516C\u53F8\u91CC\u7A00\u7F3A\u7684\u80FD\u529B\u7EC4\u5408\uFF0C\u4F5C\u4E3A\u85AA\u8D44\u63D0\u5347\u6216\u8F6C\u6362\u8D5B\u9053\u7684\u6700\u76F4\u63A5\u901A\u9053\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "三年路线" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: "目标定位：大项目丰富经验 + 多项目执行能力 + 顺畅的海外项目沟通，三者叠加成为公司里稀缺的能力组合，作为薪资提升或转换赛道的最直接通道。" }),
         roadmap.map(([y, title, body]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Grid, { columns: "66px minmax(0,1fr)", gap: 10, style: { paddingTop: 12, borderTop: line }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { style: { color: theme2.text.link }, weight: "medium", children: y }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 4, children: [
@@ -25115,44 +25131,44 @@
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: body })
           ] })
         ] }, y)),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "\u4E09\u5E74\u7D2F\u8BA1\u610F\u613F\uFF1A\u628A\u82F1\u8BED\u4ECE\u300C\u501F\u52A9\u5DE5\u5177\u80FD\u5E94\u4ED8\u300D\u63D0\u5347\u5230\u300C\u72EC\u7ACB\u8D1F\u8D23\u6D77\u5916\u9879\u76EE\u6C9F\u901A\u300D\uFF0C\u5E76\u4EE5\u6B64\u4F5C\u4E3A\u8C08\u85AA\u6216\u8F6C\u8D5B\u9053\u7684\u7B79\u7801\u3002\u8FD9\u662F\u52AA\u529B\u65B9\u5411\uFF0C\u4E0D\u662F\u627F\u8BFA\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "三年累计意愿：把英语从「借助工具能应付」提升到「独立负责海外项目沟通」，并以此作为谈薪或转赛道的筹码。这是努力方向，不是承诺。" }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "\u73B0\u72B6\u4E0E\u5361\u70B9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "现状与卡点" }),
         currentSituation.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { children: [
-          "\xB7 ",
+          "· ",
           s
         ] }, i)),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "\u6BCF\u5B63\u5EA6\u81EA\u67E5\u56DB\u4E2A\u6570\u5B57" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "每季度自查四个数字" }),
         quarterly.map((q, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { children: [
-          "\xB7 ",
+          "· ",
           q
         ] }, i)),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "\u8FDE\u7EED\u4E24\u4E2A\u5B63\u5EA6\u6570\u5B57\u6CA1\u6709\u53D8\u5316\u65F6\uFF0C\u5148\u8C03\u6574\u65B9\u6CD5\uFF08\u6362\u6750\u6599\u3001\u6362\u8001\u5E08\u3001\u52A0\u9891\u6B21\uFF09\uFF0C\u4E0D\u8981\u5148\u6000\u7591\u81EA\u5DF1\u4E0D\u64C5\u957F\u3002" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "连续两个季度数字没有变化时，先调整方法（换材料、换老师、加频次），不要先怀疑自己不擅长。" })
       ] }),
       tab === 3 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "\u5B66\u4E60\u901A\u9053" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "学习通道" }),
         channels.map(([title, items]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 5, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: title }),
           items.map((t, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: t }, i))
         ] }, title)),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "\u6BCF\u5929 30 \u5206\u949F\u600E\u4E48\u82B1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: "每天 30 分钟怎么花" }),
         daily.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { children: [
-          "\xB7 ",
+          "· ",
           d
         ] }, i))
       ] }),
       tab === 4 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "\u4F1A\u8BAE\u82F1\u8BED\u6551\u573A\u53E5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "\u5148\u7EC3\u719F\u8FD9 8 \u7EC4\uFF0C\u8986\u76D6\u5F00\u4F1A 80% \u7684\u5E94\u6025\u573A\u666F\u3002\u6CA1\u542C\u61C2\u65F6\u4E0D\u8981\u614C\uFF0C\u7528\u6F84\u6E05\u53E5\u548C\u4E89\u53D6\u65F6\u95F4\u53E5\u515C\u5E95\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H2, { children: "会议英语救场句" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "先练熟这 8 组，覆盖开会 80% 的应急场景。没听懂时不要慌，用澄清句和争取时间句兜底。" }),
         phrases.map(([title, body]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Stack, { gap: 6, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Divider, {}),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(H3, { children: title }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { children: body })
         ] }, title)),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "\u4ECE\u4E0B\u5468\u5F00\u59CB\uFF0C\u6BCF\u5929 30 \u5206\u949F\uFF0C\u52A0\u4E0A\u5F53\u5468\u5C0F\u4EFB\u52A1\u3002\u5176\u4ED6\u7684\u4E8B\u60C5\uFF0C\u6162\u6162\u6765\u3002" })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "从下周开始，每天 30 分钟，加上当周小任务。其他的事情，慢慢来。" })
       ] })
     ] });
   }
@@ -25162,48 +25178,48 @@
       init_shim();
       init_data();
       import_jsx_runtime2 = __toESM(require_jsx_runtime());
-      labels = ["\u672C\u5468\u6267\u884C", "52 \u5468\u8BA1\u5212", "\u4E09\u5E74\u8DEF\u7EBF", "\u5B66\u4E60\u901A\u9053", "\u4F1A\u8BAE\u6551\u573A\u53E5"];
+      labels = ["本周执行", "52 周计划", "三年路线", "学习通道", "会议救场句"];
       roadmap = [
-        ["\u7B2C 1 \u5E74", "\u6253\u57FA\u7840\u3001\u6562\u5F00\u53E3", "\u8BCD\u6C47\u91CF\u7EA6 3700 \u2192 5000+\uFF08\u542C\u529B\u8BCD\u6C47 3200 \u2192 4500+\uFF0C\u7F29\u5C0F\u4E0E\u9605\u8BFB\u7684\u5DEE\u8DDD\uFF09\uFF1B\u542C\u61C2\u5E38\u901F\u6750\u6599\u4E3B\u65E8\uFF1B\u7B2C 6 \u4E2A\u6708\u672B\u901A\u8FC7\u5916\u6559\u8BD5\u542C\u68C0\u9A8C\uFF0C\u5916\u6559\u8BFE 20 \u8282\u4EE5\u4E0A\uFF08\u7B2C 7 \u4E2A\u6708\u8D77\uFF09\uFF1B\u80FD\u8FDB\u884C 10 \u5206\u949F\u7B80\u5355\u5BF9\u8BDD\uFF1B2027 \u5E74\u4E0B\u534A\u5E74\u8D77\u5B89\u6392 TOEIC \u8003\u8BD5\uFF0C\u76EE\u6807\u542C\u8BFB 600+\u3002"],
-        ["\u7B2C 2 \u5E74", "\u4F1A\u8BAE\u5B9E\u6218", "\u8BCD\u6C47\u91CF 7000\uFF1B\u80FD\u4E3B\u6301 30 \u5206\u949F\u82F1\u6587\u4F1A\u8BAE\uFF1B\u771F\u5B9E\u4F1A\u8BAE\u4E0D\u518D\u4F9D\u8D56\u7FFB\u8BD1\u8F6F\u4EF6\uFF1B\u72EC\u7ACB\u5BF9\u63A5\u6D77\u5916\u5BA2\u6237\u65E5\u5E38\u6C9F\u901A\uFF1BTOEIC 730+\u3002"],
-        ["\u7B2C 3 \u5E74", "\u53D8\u6210\u804C\u573A\u7B79\u7801", "\u72EC\u7ACB\u8D1F\u8D23\u6D77\u5916\u9879\u76EE\u5168\u6D41\u7A0B\u6C9F\u901A\uFF0C\u6210\u4E3A\u516C\u53F8\u6D77\u5916\u9879\u76EE\u7684\u9996\u9009\u9879\u76EE\u7ECF\u7406\u3002\u5E26\u7740\u53EF\u91CF\u5316\u7684\u6210\u7EE9\uFF08\u8003\u8BD5\u5206\u6570 + \u6D77\u5916\u9879\u76EE\u6848\u4F8B\uFF09\u8C08\u85AA\u8D44\u8C03\u6574\uFF0C\u6216\u4F5C\u4E3A\u8F6C\u6362\u8D5B\u9053\u7684\u6838\u5FC3\u8D44\u672C\u3002"]
+        ["第 1 年", "打基础、敢开口", "词汇量约 3700 → 5000+（听力词汇 3200 → 4500+，缩小与阅读的差距）；听懂常速材料主旨；第 6 个月末通过外教试听检验，外教课 20 节以上（第 7 个月起）；能进行 10 分钟简单对话；2027 年下半年起安排 TOEIC 考试，目标听读 600+。"],
+        ["第 2 年", "会议实战", "词汇量 7000；能主持 30 分钟英文会议；真实会议不再依赖翻译软件；独立对接海外客户日常沟通；TOEIC 730+。"],
+        ["第 3 年", "变成职场筹码", "独立负责海外项目全流程沟通，成为公司海外项目的首选项目经理。带着可量化的成绩（考试分数 + 海外项目案例）谈薪资调整，或作为转换赛道的核心资本。"]
       ];
       channels = [
-        ["\u5355\u8BCD\uFF08\u6BCF\u5929 15 \u5206\u949F\uFF09", [
-          "\u6247\u8D1D\u5355\u8BCD\uFF0C\u5148\u56DB\u7EA7\u6838\u5FC3\u8BCD\u5E93\uFF0C\u518D\u6362\u5546\u52A1/IT \u8BCD\u5E93\u3002\u6BCF\u5929\u65B0\u8BCD 10 \u4E2A\u52A0\u590D\u4E60\uFF08App \u81EA\u52A8\u5B89\u6392\uFF09\uFF0C\u56DB\u7EA7\u6838\u5FC3 1878 \u8BCD\u7EA6 6 \u4E2A\u6708\u5B66\u5B8C\uFF0C\u6B63\u597D\u8854\u63A5\u6362\u5E93\u3002\u6BCF\u5B63\u5EA6\u7528\u6247\u8D1D\u81EA\u5E26\u7684\u8BCD\u6C47\u91CF\u6D4B\u8BD5\u6D4B\u4E00\u6B21\u5E76\u8BB0\u5F55\uFF1B\u6BCF\u5E74\u5E95\u7528 Preply \u7248 preply.com/en/learn/english/test-your-vocab \u4EA4\u53C9\u9A8C\u8BC1\u4E00\u6B21\u3002",
-          "\u57FA\u7EBF\uFF082026/12/18\uFF09\uFF1A\u6247\u8D1D\u9605\u8BFB\u8BCD\u6C47\u91CF 3710\uFF0C\u542C\u529B\u8BCD\u6C47\u91CF 3203\uFF1Btest-your-vocab 3598\u3002"
+        ["单词（每天 15 分钟）", [
+          "扇贝单词，先四级核心词库，再换商务/IT 词库。每天新词 10 个加复习（App 自动安排），四级核心 1878 词约 6 个月学完，正好衔接换库。每季度用扇贝自带的词汇量测试测一次并记录；每年底用 Preply 版 preply.com/en/learn/english/test-your-vocab 交叉验证一次。",
+          "基线（2026/12/18）：扇贝阅读词汇量 3710，听力词汇量 3203；test-your-vocab 3598。"
         ]],
-        ["\u542C\u529B\uFF08\u6BCF\u5929 15 \u5206\u949F\uFF09", [
-          "\u300C\u6BCF\u65E5\u82F1\u8BED\u542C\u529B\u300DApp \u7CBE\u542C\u3002\u680F\u76EE\u8DEF\u7EBF\uFF1ABBC 6 Minute English \u2192 ESL Pod \u2192 Business English Pod \u2192 \u771F\u5B9E\u4F1A\u8BAE\u5F55\u50CF\u3002"
+        ["听力（每天 15 分钟）", [
+          "「每日英语听力」App 精听。栏目路线：BBC 6 Minute English → ESL Pod → Business English Pod → 真实会议录像。"
         ]],
-        ["\u53E3\u8BED\uFF08\u5468\u672B\u4E3A\u4E3B\uFF09", [
-          "\u7B2C 1\uFF5E6 \u4E2A\u6708\u4EE5 AI \u4E3A\u4E3B\uFF1A\u8C46\u5305/ChatGPT \u8BED\u97F3\u5BF9\u8BDD\u7EC3\u5F00\u53E3\uFF08\u514D\u8D39\u3001\u4E0D\u9650\u6B21\uFF09\uFF0C\u8DDF\u8BFB shadowing\uFF0C\u914D ELSA Speak \u7EA0\u53D1\u97F3\uFF08AI \u4E0D\u7EA0\u97F3\uFF0C\u5FC5\u987B\u8865\u8FD9\u4E00\u73AF\uFF09\u3002",
-          "\u7B2C 6 \u4E2A\u6708\u672B\u7EA6\u4E00\u8282\u5916\u6559\u8BD5\u542C\u8BFE\u68C0\u9A8C\uFF1A\u80FD\u6491\u4F4F 10 \u5206\u949F\u5BF9\u8BDD\uFF0C\u7B2C 7 \u4E2A\u6708\u8D77\u6BCF\u5468 1 \u8282\u5916\u6559\u4E00\u5BF9\u4E00\uFF1B\u8DDF\u4E0D\u4E0A\u5219\u7EAF AI \u518D\u7EC3 1\uFF5E2 \u4E2A\u6708\u91CD\u8BD5\u3002",
-          "\u5916\u6559\u5E73\u53F0\u5019\u9009\uFF1Aitalki\uFF08\u6309\u6B21\u4ED8\u8D39\u3001\u8001\u5E08\u591A\uFF09\u3001Cambly\uFF08\u968F\u65F6\u8FDE\u7EBF\uFF09\u3001Preply\uFF08\u53EF\u7B5B\u5546\u52A1\u65B9\u5411\uFF09\u3001\u963F\u5361\u7D22/51Talk\uFF08\u4EF7\u683C\u4F4E\u3001\u83F2\u6559\u4E3A\u4E3B\uFF09\uFF0C\u8BD5 2\uFF5E3 \u4F4D\u540E\u56FA\u5B9A\u4E00\u4F4D\uFF0C\u6708\u652F\u51FA 300\uFF5E800 \u5143\u3002"
+        ["口语（周末为主）", [
+          "第 1～6 个月以 AI 为主：豆包/ChatGPT 语音对话练开口（免费、不限次），跟读 shadowing，配 ELSA Speak 纠发音（AI 不纠音，必须补这一环）。",
+          "第 6 个月末约一节外教试听课检验：能撑住 10 分钟对话，第 7 个月起每周 1 节外教一对一；跟不上则纯 AI 再练 1～2 个月重试。",
+          "外教平台候选：italki（按次付费、老师多）、Cambly（随时连线）、Preply（可筛商务方向）、阿卡索/51Talk（价格低、菲教为主），试 2～3 位后固定一位，月支出 300～800 元。"
         ]],
-        ["\u5B9E\u6218\uFF08\u514D\u8D39\uFF09", [
-          "\u7528 AI \u8BED\u97F3\u5BF9\u8BDD\uFF08\u5982\u8C46\u5305\u3001ChatGPT \u8BED\u97F3\u6A21\u5F0F\uFF09\u968F\u65F6\u6A21\u62DF\u6D77\u5916\u5BA2\u6237\u4F1A\u8BAE\uFF0C\u514D\u8D39\u4E14\u4E0D\u9650\u6B21\u6570\uFF1BHelloTalk \u6216 Tandem \u8BED\u8A00\u4EA4\u6362\uFF1B\u628A\u771F\u5B9E\u5468\u62A5\u7FFB\u8BD1\u6210\u82F1\u6587\u7EC3\u624B\u3002\u5DE5\u4F5C\u4E2D\u82E5\u9047\u5230\u771F\u5B9E\u6D77\u5916\u4F1A\u8BAE\uFF0C\u5C31\u5F53\u4F5C\u68C0\u9A8C\u573A\uFF0C\u4F1A\u540E\u628A\u542C\u4E0D\u61C2\u7684\u5730\u65B9\u8BB0\u4E0B\u6765\u53CD\u9988\uFF0C\u518D\u9488\u5BF9\u6027\u8C03\u6574\u3002"
+        ["实战（免费）", [
+          "用 AI 语音对话（如豆包、ChatGPT 语音模式）随时模拟海外客户会议，免费且不限次数；HelloTalk 或 Tandem 语言交换；把真实周报翻译成英文练手。工作中若遇到真实海外会议，就当作检验场，会后把听不懂的地方记下来反馈，再针对性调整。"
         ]],
-        ["\u68C0\u9A8C\uFF08\u5E74\u672B\uFF09", [
-          "TOEIC \u542C\u8BFB\u8003\u8BD5\uFF08\u7EA6 600 \u5143/\u6B21\uFF09\u30022027 \u5E74\u4E0B\u534A\u5E74\u8D77\u9010\u6B65\u5B89\u6392\uFF1A\u5148\u505A\u6A21\u62DF\u9898\u81EA\u6D4B\uFF0C\u518D\u62A5\u540D\u6B63\u5F0F\u8003\u8BD5\uFF0C\u62FF\u5230\u53EF\u5199\u8FDB\u7B80\u5386\u548C\u8C08\u85AA\u6750\u6599\u7684\u91CF\u5316\u6210\u7EE9\u3002"
+        ["检验（年末）", [
+          "TOEIC 听读考试（约 600 元/次）。2027 年下半年起逐步安排：先做模拟题自测，再报名正式考试，拿到可写进简历和谈薪材料的量化成绩。"
         ]]
       ];
       daily = [
-        "\u65E9\u6668\u6216\u901A\u52E4 15 \u5206\u949F\uFF1A\u80CC\u5355\u8BCD\uFF08App \u81EA\u52A8\u5B89\u6392\u590D\u4E60\uFF0C\u53EA\u7BA1\u5B8C\u6210\u5F53\u5929\u4EFB\u52A1\uFF09\u3002",
-        "\u665A\u4E0A 15 \u5206\u949F\uFF1A\u7CBE\u542C\u6216\u8DDF\u8BFB\uFF0C\u5185\u5BB9\u6309\u5F53\u5468\u4EFB\u52A1\u5B89\u6392\u3002",
-        "\u6BCF\u5468\u4E00\u3001\u4E09\u3001\u4E94\u3001\u516D\u3001\u65E5\u5404 30 \u5206\u949F\uFF0C\u6309\u5F53\u5468\u4EFB\u52A1\u6267\u884C\uFF1B\u7B2C 7 \u4E2A\u6708\u8D77\u5468\u672B\u5176\u4E2D\u4E00\u5929\u4E0A 1 \u8282\u5916\u6559\u4E00\u5BF9\u4E00\u3002"
+        "早晨或通勤 15 分钟：背单词（App 自动安排复习，只管完成当天任务）。",
+        "晚上 15 分钟：精听或跟读，内容按当周任务安排。",
+        "每周一、三、五、六、日各 30 分钟，按当周任务执行；第 7 个月起周末其中一天上 1 节外教一对一。"
       ];
       quarterly = [
-        "\u8BCD\u6C47\u91CF\uFF1A\u7528\u6247\u8D1D\u81EA\u5E26\u6D4B\u8BD5\u6BCF\u5B63\u5EA6\u6D4B\u4E00\u6B21\uFF0C\u9605\u8BFB\u548C\u542C\u529B\u4E24\u4E2A\u6570\u5B57\u90FD\u8BB0\uFF08\u56FA\u5B9A\u540C\u4E00\u4E2A\u6D4B\u8BD5\u624D\u597D\u5BF9\u6BD4\uFF09\uFF0C\u76EE\u6807\u7B2C 1 \u5E74\u672B\u9605\u8BFB 5000+\u3001\u542C\u529B 4500+\u3002",
-        "\u542C\u61C2\u6BD4\u4F8B\uFF1A\u540C\u4E00\u6BB5 3 \u5206\u949F\u5E38\u901F\u6750\u6599\uFF0C\u6BCF\u5B63\u5EA6\u91CD\u542C\u4E00\u6B21\uFF0C\u4F30\u8BA1\u542C\u61C2\u51E0\u6210\u3002",
-        "\u5916\u6559\u8BFE\u8282\u6570\uFF1A\u7B2C 7 \u4E2A\u6708\u8D77\u7D2F\u8BA1\uFF0C\u7B2C 1 \u5E74\u672B\u76EE\u6807 25 \u8282\u4EE5\u4E0A\u3002",
-        "\u7FFB\u8BD1\u8F6F\u4EF6\u4F9D\u8D56\u5EA6\uFF1AAI \u6A21\u62DF\u6216\u771F\u5B9E\u4F1A\u8BAE\u4E2D\u9700\u8981\u5F00\u7FFB\u8BD1\u7684\u65F6\u95F4\u5360\u6BD4\uFF0C\u76EE\u6807\u4ECE 100% \u964D\u5230 30% \u4EE5\u4E0B\u3002"
+        "词汇量：用扇贝自带测试每季度测一次，阅读和听力两个数字都记（固定同一个测试才好对比），目标第 1 年末阅读 5000+、听力 4500+。",
+        "听懂比例：同一段 3 分钟常速材料，每季度重听一次，估计听懂几成。",
+        "外教课节数：第 7 个月起累计，第 1 年末目标 25 节以上。",
+        "翻译软件依赖度：AI 模拟或真实会议中需要开翻译的时间占比，目标从 100% 降到 30% 以下。"
       ];
       currentSituation = [
-        "\u5F53\u524D\u6C34\u5E73\uFF1A\u7EA6\u5927\u5B66\u82F1\u8BED\u4E09\u7EA7\u5230\u56DB\u7EA7\uFF0C\u501F\u52A9\u8BCD\u6C47\u8865\u5145\u53EF\u4EE5\u8FDB\u884C\u7B80\u5355\u5BF9\u8BDD\u3002\u8D77\u70B9\u57FA\u7EBF\uFF082026/12\uFF0C\u6247\u8D1D\u6D4B\u8BD5\uFF09\uFF1A\u9605\u8BFB\u8BCD\u6C47\u91CF 3710\u3001\u542C\u529B\u8BCD\u6C47\u91CF 3203\u2014\u2014\u542C\u529B\u6BD4\u9605\u8BFB\u4F4E\u7EA6 500\uFF0C\u5370\u8BC1\u5361\u70B9\u5728\u542C\uFF1B\u540E\u7EED\u6BCF\u5B63\u5EA6\u4EE5\u6247\u8D1D\u6D4B\u8BD5\u4E3A\u51C6\u8DDF\u8E2A\u3002",
-        "\u6838\u5FC3\u5361\u70B9\uFF1A\u5BF9\u65B9\u8BF4\u7684\u8BDD\u4E0D\u80FD\u9A6C\u4E0A\u7406\u89E3\u2014\u2014\u95EE\u9898\u4E3B\u8981\u4E0D\u662F\u8BCD\u6C47\u91CF\uFF0C\u800C\u662F\u4E0D\u719F\u6089\u8FDE\u8BFB\u3001\u5F31\u8BFB\u548C\u771F\u5B9E\u8BED\u901F\u3002",
-        "\u5F53\u524D\u65B9\u5F0F\uFF1A\u501F\u52A9\u5B9E\u65F6\u7FFB\u8BD1\u8F6F\u4EF6\u542C\u61C2\uFF0C\u518D\u7B80\u5355\u7EC4\u7EC7\u8BED\u8A00\u56DE\u7B54\uFF0C\u5DF2\u7528\u8FD9\u79CD\u65B9\u5F0F\u5B8C\u6210\u8FC7\u7B80\u5355\u4EA4\u6D41\u3002",
-        "\u56E0\u6B64\u672C\u89C4\u5212\u524D 3 \u4E2A\u6708\u4E3B\u653B\u7CBE\u542C\u4E0E\u8DDF\u8BFB\uFF0C\u7B2C 4 \u4E2A\u6708\u8D77\u8F6C\u5411\u4F1A\u8BAE\u573A\u666F\uFF0C\u7B2C 7 \u4E2A\u6708\u8D77\u4E0A\u5916\u6559\u4E00\u5BF9\u4E00\uFF0C\u7B2C 10 \u4E2A\u6708\u8D77\u8131\u79BB\u7FFB\u8BD1\u8F6F\u4EF6\u5B9E\u6218\u3002"
+        "当前水平：约大学英语三级到四级，借助词汇补充可以进行简单对话。起点基线（2026/12，扇贝测试）：阅读词汇量 3710、听力词汇量 3203——听力比阅读低约 500，印证卡点在听；后续每季度以扇贝测试为准跟踪。",
+        "核心卡点：对方说的话不能马上理解——问题主要不是词汇量，而是不熟悉连读、弱读和真实语速。",
+        "当前方式：借助实时翻译软件听懂，再简单组织语言回答，已用这种方式完成过简单交流。",
+        "因此本规划前 3 个月主攻精听与跟读，第 4 个月起转向会议场景，第 7 个月起上外教一对一，第 10 个月起脱离翻译软件实战。"
       ];
     }
   });

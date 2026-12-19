@@ -1,5 +1,5 @@
 import { Button, Card, CardBody, CardHeader, Checkbox, Divider, Grid, H1, H2, H3, Pill, Row, Select, Stack, Text, TextArea, useCanvasState, useHostTheme, useState } from "./shim";
-import { weeks, phrases, prep } from "./data";
+import { weeks, phrases, prepWeek } from "./data";
 
 const labels = ["本周执行", "52 周计划", "三年路线", "学习通道", "会议救场句"];
 
@@ -56,7 +56,7 @@ export default function EnglishPlan() {
   const [idx, setIdx] = useCanvasState("week", 0);
   const [done, setDone] = useCanvasState<Record<string, boolean>>("done", {});
   const [notes, setNotes] = useCanvasState<Record<string, string>>("notes", {});
-  const w = weeks[idx];
+  const w = idx < 0 ? prepWeek : weeks[idx];
   const go = (n: number) => { setIdx(n); setTab(0); };
   const line = `1px solid ${theme.stroke.tertiary}`;
   const isBuffer = w.todos.length === 0;
@@ -73,14 +73,15 @@ export default function EnglishPlan() {
 
     {tab === 0 && <>
       <Row wrap gap={8}>
-        <Button disabled={!idx} onClick={() => go(idx - 1)}>上周</Button>
-        <Select value={String(idx)} options={weeks.map((x, i) => ({ value: String(i), label: x.title }))} onChange={v => go(Number(v))} />
-        <Button disabled={idx === 51} onClick={() => go(idx + 1)}>下周</Button>
+        <Button disabled={idx === -1} onClick={() => go(idx - 1)}>上周</Button>
+        <Select value={String(idx)} options={[{ value: "-1", label: prepWeek.title }, ...weeks.map((x, i) => ({ value: String(i), label: x.title }))]} onChange={v => go(Number(v))} />
+        <Button disabled={idx === weeks.length - 1} onClick={() => go(idx + 1)}>下周</Button>
       </Row>
       <Stack gap={4}>
-        <Text size="small" style={{ color: theme.text.link }}>第 {quarterOf(idx) + 1} 季度</Text>
+        <Text size="small" style={{ color: theme.text.link }}>{idx < 0 ? "准备阶段 · 起步动作" : `第 ${quarterOf(idx) + 1} 季度`}</Text>
         <H2>{w.title}</H2>
-        {!isBuffer && <Text tone="secondary">每天两个勾选：单词 15 分钟 + 当日主任务 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
+        {!isBuffer && idx >= 0 && <Text tone="secondary">每天两个勾选：单词 15 分钟 + 当日主任务 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
+        {!isBuffer && idx < 0 && <Text tone="secondary">起步动作共 {w.todos.length} 项，已完成 {completed} 项。完成后 12/21 直接进入第 1 周节奏。</Text>}
       </Stack>
       {isBuffer ?
         <Card><CardBody><Stack gap={6}>
@@ -105,7 +106,16 @@ export default function EnglishPlan() {
 
     {tab === 1 && <>
       <H2>第一年 · 52 周执行计划</H2>
-      <Text tone="secondary">2026/12/21 起。每 13 周一个季度，季度末一周留白只保持单词不断线。准备阶段：{prep.join("；")}</Text>
+      <Text tone="secondary">准备阶段 12/18–12/20 完成起步动作，2026/12/21 起正式执行。每 13 周一个季度，季度末一周留白只保持单词不断线。</Text>
+      <Stack gap={4}>
+        <Text weight="semibold" style={{ color: theme.text.link }}>准备阶段 · 12/18 – 12/20</Text>
+        <Row wrap justify="space-between">
+          <H3>{prepWeek.title}</H3>
+          <Button onClick={() => go(-1)}>打开</Button>
+        </Row>
+        {prepWeek.notes.map((n, j) => <Text key={j} tone="secondary" size="small">{n}</Text>)}
+      </Stack>
+      <Divider />
       {weeks.map((x, i) => <Stack key={i} gap={4}>
         {i % 13 === 0 && <>
           {i > 0 && <Divider />}
