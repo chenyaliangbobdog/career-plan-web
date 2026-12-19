@@ -1,0 +1,3 @@
+// Supabase 配置：填好后重新打包即可开启云端同步
+export const SUPABASE_URL = "https://qmjolontpalnvfyddrse.supabase.co";
+export const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtam9sb250cGFsbnZmeWRkcnNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjQzMTMsImV4cCI6MjExMzIwMDMxM30.pbVRdJsNIJjmGkyulwSGPJHxtyitXETp6hOslKGn_pY";

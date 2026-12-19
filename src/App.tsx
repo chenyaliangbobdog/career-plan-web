@@ -1,5 +1,8 @@
 import { Button, Card, CardBody, CardHeader, Checkbox, Divider, Grid, H1, H2, H3, Pill, Row, Select, Stack, Text, TextArea, useCanvasState, useHostTheme, useState } from "./shim";
+import { useEffect, useRef } from "react";
 import { weeks, phrases, prepWeek } from "./data";
+import { syncReady, newSyncCode, pullState, pushState } from "./sync";
+import { getAdvice } from "./advice";
 
 const labels = ["本周执行", "52 周计划", "三年路线", "学习通道", "会议救场句"];
 
@@ -56,12 +59,55 @@ export default function EnglishPlan() {
   const [idx, setIdx] = useCanvasState("week", 0);
   const [done, setDone] = useCanvasState<Record<string, boolean>>("done", {});
   const [notes, setNotes] = useCanvasState<Record<string, string>>("notes", {});
+  const [syncCode, setSyncCode] = useCanvasState<string>("syncCode", "");
+  const [localUpdated, setLocalUpdated] = useCanvasState<number>("updatedAt", 0);
+  const [syncStatus, setSyncStatus] = useState("");
+  const [codeInput, setCodeInput] = useState("");
+  const hydrated = useRef(false);
+  const pushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const w = idx < 0 ? prepWeek : weeks[idx];
   const go = (n: number) => { setIdx(n); setTab(0); };
   const line = `1px solid ${theme.stroke.tertiary}`;
   const isBuffer = w.todos.length === 0;
   const completed = w.todos.filter((_, i) => done[`${idx}-${i}`]).length;
   const quarterOf = (i: number) => Math.floor(i / 13);
+  const advice = getAdvice(idx, weeks, done, notes);
+
+  // 开启/更换同步码后：拉取云端记录，云端较新则覆盖本机
+  useEffect(() => {
+    hydrated.current = false;
+    if (!syncReady || !syncCode) { hydrated.current = true; return; }
+    setSyncStatus("同步中…");
+    pullState(syncCode).then(cloud => {
+      if (cloud && cloud.updated_at > localUpdated) {
+        setDone(cloud.state.done || {});
+        setNotes(cloud.state.notes || {});
+        if (typeof cloud.state.week === "number") setIdx(cloud.state.week);
+        setLocalUpdated(cloud.updated_at);
+      }
+      setSyncStatus("已同步");
+      hydrated.current = true;
+    }).catch(() => {
+      setSyncStatus("同步失败，记录已保存在本机");
+      hydrated.current = true;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncCode]);
+
+  // 勾选/笔记/周进度变化后：防抖推送到云端
+  useEffect(() => {
+    if (!syncReady || !syncCode || !hydrated.current) return;
+    const t = Date.now();
+    setLocalUpdated(t);
+    if (pushTimer.current) clearTimeout(pushTimer.current);
+    pushTimer.current = setTimeout(() => {
+      setSyncStatus("同步中…");
+      pushState(syncCode, { done, notes, week: idx }, t)
+        .then(() => setSyncStatus("已同步 " + new Date().toTimeString().slice(0, 5)))
+        .catch(() => setSyncStatus("同步失败，记录已保存在本机"));
+    }, 800);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, notes, idx]);
 
   return <Stack gap={18} style={{ maxWidth: 880, margin: "0 auto", padding: "16px 12px 32px", lineHeight: 1.65 }}>
     <Stack gap={5}>
@@ -70,6 +116,19 @@ export default function EnglishPlan() {
       <Text tone="secondary">工作日每天 30 分钟（一、三、五、六、日），第 7 个月起周末加一节外教课。哪天实在累了就停，周末不补课，下周从当周任务继续。</Text>
     </Stack>
     <Row wrap gap={6}>{labels.map((l, i) => <Pill key={l} active={tab === i} onClick={() => setTab(i)}>{l}</Pill>)}</Row>
+
+    {syncReady && <Row wrap gap={8} style={{ alignItems: "center" }}>
+      {!syncCode ? <>
+        <input
+          value={codeInput}
+          onChange={e => setCodeInput(e.target.value)}
+          placeholder="输入同步码，多设备共享记录"
+          style={{ fontSize: 13, padding: "6px 10px", border: `1px solid ${theme.stroke.tertiary}`, borderRadius: 6, flex: "1 1 200px" }}
+        />
+        <Button disabled={!codeInput.trim()} onClick={() => setSyncCode(codeInput.trim().toUpperCase())}>开启同步</Button>
+        <Button variant="ghost" onClick={() => setSyncCode(newSyncCode())}>生成新同步码</Button>
+      </> : <Text size="small" tone="secondary">同步码 {syncCode} · {syncStatus || "已开启"}。其他设备输入同一同步码即可共享记录；同步码即密码，请勿外传。</Text>}
+    </Row>}
 
     {tab === 0 && <>
       <Row wrap gap={8}>
@@ -83,11 +142,13 @@ export default function EnglishPlan() {
         {!isBuffer && idx >= 0 && <Text tone="secondary">每天两个勾选：单词 15 分钟 + 当日主任务 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
         {!isBuffer && idx < 0 && <Text tone="secondary">起步动作共 {w.todos.length} 项，已完成 {completed} 项。完成后 12/21 直接进入第 1 周节奏。</Text>}
       </Stack>
+      {advice.length > 0 && <Card><CardBody><Stack gap={4}>
+        {advice.map((a, i) => <Text key={i} size="small">📌 {a}</Text>)}
+      </Stack></CardBody></Card>}
       {isBuffer ?
         <Card><CardBody><Stack gap={6}>
           {w.notes.map((n, i) => <Text key={i}>{n}</Text>)}
-        </Stack></CardBody></Card>
-        : <Stack gap={0}>{w.todos.map((t, i) => {
+        </Stack></CardBody></Card>        : <Stack gap={0}>{w.todos.map((t, i) => {
           const id = `${idx}-${i}`;
           return <Stack key={id} gap={0} style={{ padding: "8px 0", borderTop: line }}>
             <Checkbox checked={!!done[id]} onChange={v => setDone(x => ({ ...x, [id]: v }))} label={<span style={{ color: done[id] ? theme.text.secondary : theme.text.primary }}>{t}</span>} />
