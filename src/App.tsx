@@ -84,6 +84,11 @@ export default function EnglishPlan() {
         setNotes(cloud.state.notes || {});
         if (typeof cloud.state.week === "number") setIdx(cloud.state.week);
         setLocalUpdated(cloud.updated_at);
+      } else if (!cloud) {
+        // 云端还没有这个同步码的数据：立即把本机已有记录上传
+        const t = Date.now();
+        setLocalUpdated(t);
+        pushState(syncCode, { done, notes, week: idx }, t).catch(() => {});
       }
       setSyncStatus("已同步");
       hydrated.current = true;

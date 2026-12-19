@@ -46481,6 +46481,11 @@ ${suffix}`;
           setNotes(cloud.state.notes || {});
           if (typeof cloud.state.week === "number") setIdx(cloud.state.week);
           setLocalUpdated(cloud.updated_at);
+        } else if (!cloud) {
+          const t = Date.now();
+          setLocalUpdated(t);
+          pushState(syncCode, { done, notes, week: idx }, t).catch(() => {
+          });
         }
         setSyncStatus("已同步");
         hydrated.current = true;
