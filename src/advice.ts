@@ -19,7 +19,7 @@ export function getAdvice(
 
   const title = weeks[idx]?.title || "";
   if (/复盘|留白/.test(title) && !(notes[idx] || "").trim()) {
-    out.push("本周是复盘/留白周：记得在下方记录里填「词汇量 + 听懂比例」两个数字，季度对比才有意义。");
+    out.push("本周是复盘/留白周：记得填「词汇量 + 听懂比例 + 回放次数」，再根据记录生成下一季度计划。");
   }
 
   const p1 = rate(idx - 1);

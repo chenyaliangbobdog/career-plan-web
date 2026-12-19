@@ -4,12 +4,18 @@ import { weeks, phrases, prepWeek } from "./data";
 import { syncReady, newSyncCode, pullState, pushState } from "./sync";
 import { getAdvice } from "./advice";
 
-const labels = ["本周执行", "52 周计划", "三年路线", "学习通道", "会议救场句"];
+const labels = ["本周执行", "第一季度", "三年路线", "学习通道", "会议救场句"];
 
 const roadmap: [string, string, string][] = [
-  ["第 1 年", "打基础、敢开口", "词汇量约 3700 → 5000+（听力词汇 3200 → 4500+，缩小与阅读的差距）；听懂常速材料主旨；第 6 个月末通过外教试听检验，外教课 20 节以上（第 7 个月起）；能进行 10 分钟简单对话；2027 年下半年起安排 TOEIC 考试，目标听读 600+。"],
-  ["第 2 年", "会议实战", "词汇量 7000；能主持 30 分钟英文会议；真实会议不再依赖翻译软件；独立对接海外客户日常沟通；TOEIC 730+。"],
-  ["第 3 年", "变成职场筹码", "独立负责海外项目全流程沟通，成为公司海外项目的首选项目经理。带着可量化的成绩（考试分数 + 海外项目案例）谈薪资调整，或作为转换赛道的核心资本。"],
+  ["第 1 年", "打基础、敢开口", "词汇 3700→5000+（听力 3200→4500+）；听懂常速主旨；第 6 个月末外教试听检验，第 7 个月起外教 20 节以上；能 10 分钟简单对话；2027 下半年考 TOEIC，目标 600+。"],
+  ["第 2 年", "会议实战", "词汇 7000；主持 30 分钟英文会议；不再依赖翻译软件；独立对接海外客户；TOEIC 730+。"],
+  ["第 3 年", "变成职场筹码", "独立负责海外项目全流程沟通，成为公司海外项目首选项目经理；用考试分数＋项目案例谈薪或转赛道。"],
+];
+
+const futureQuarters = [
+  ["第二季度", "会议场景。练熟 16 句高频句，用 AI 模拟海外客户会议。"],
+  ["第三季度", "外教一对一。固定每周 1 节，练自我介绍、项目介绍、报进度。"],
+  ["第四季度", "减少翻译依赖，完成模拟会议；根据当时水平决定是否考 TOEIC。"],
 ];
 
 const channels: [string, string[]][] = [
@@ -18,7 +24,7 @@ const channels: [string, string[]][] = [
     "基线（2026/12/18）：扇贝阅读词汇量 3710，听力词汇量 3203；test-your-vocab 3598。",
   ]],
   ["听力（主任务日 15 分钟）", [
-    "「每日英语听力」App 精听。栏目路线：BBC 6 Minute English → ESL Pod → Business English Pod → 真实会议录像。",
+    "材料：「每日英语听力」App。当前用 BBC 6 Minute English；同一段不看文本听懂 80% 再换新材料。后续 ESL Pod → Business English Pod → 真实会议。",
   ]],
   ["口语（周末为主）", [
     "第 1～6 个月以 AI 为主：豆包/ChatGPT 语音对话练开口（免费、不限次），跟读 shadowing，配 ELSA Speak 纠发音（AI 不纠音，必须补这一环）。",
@@ -33,6 +39,24 @@ const channels: [string, string[]][] = [
   ]],
 ];
 
+const listeningMethod = [
+  "1. 选材：取 1～2 分钟 BBC 6 Minute English；能听懂约 60% 正合适，一期可拆成多天。",
+  "2. 完整听（1 分钟）：不看文本、不暂停，记下 3 个关键词。",
+  "3. 逐句听（8 分钟）：每句最多 3 遍，仍不懂再看文本；不要一开始对照全文。",
+  "4. 标原因：A 生词，B 连读弱读，C 认识但反应慢；生词进扇贝，连读处做标记。",
+  "5. 复述＋跟读（4 分钟）：用关键词说大意，不逐字翻中文；选 3 句跟读并录音。",
+  "6. 复听＋记录（2 分钟）：不看文本重听，按听懂句数÷总句数估算比例；记录首遍之后的暂停/重听次数。",
+  "完成标准：同一段不看文本能即时听懂 80% 以上再换新材料；追求吃透，不追求刷期数。",
+];
+
+const notebookGuide = [
+  "一个本子分两部分：①每次精听记录；②连读弱读清单。纸质本或备忘录均可，不用抄全文。",
+  "每次记录：日期｜材料/栏目｜今天片段｜首遍听懂 %｜回放次数｜复听听懂 %。",
+  "最难 3 句：原句＋原因（生词 / 连读弱读 / 反应慢）＋处理方法；每次最多抄 3 句。",
+  "连读弱读清单：原句｜实际听到的音｜没听出的位置｜跟读 5 遍。",
+  "生词放进扇贝；本子主要记听力难点和进步数字。每周日对比回放次数、听懂比例及问题类型。",
+];
+
 const daily = [
   "早晨或通勤 15 分钟：背单词（App 自动安排复习，只管完成当天任务）。",
   "主任务日晚上 15 分钟：精听、跟读或当周其他任务。",
@@ -41,7 +65,7 @@ const daily = [
 
 const quarterly = [
   "词汇量：用扇贝自带测试每季度测一次，阅读和听力两个数字都记（固定同一个测试才好对比），目标第 1 年末阅读 5000+、听力 4500+。",
-  "听懂比例：同一段 3 分钟常速材料，每季度重听一次，估计听懂几成。",
+  "听懂比例＋回放次数：每季度重听同一段 3 分钟常速材料，记录两个数字。",
   "外教课节数：第 7 个月起累计，第 1 年末目标 25 节以上。",
   "翻译软件依赖度：AI 模拟或真实会议中需要开翻译的时间占比，目标从 100% 降到 30% 以下。",
 ];
@@ -56,7 +80,9 @@ const currentSituation = [
 export default function EnglishPlan() {
   const theme = useHostTheme();
   const [tab, setTab] = useState(0);
-  const [idx, setIdx] = useCanvasState("week", 0);
+  const [rawIdx, setIdx] = useCanvasState("week", 0);
+  // 计划从 52 周收缩到当前季度后，旧浏览器可能仍保存着较大的周索引
+  const idx = Math.max(-1, Math.min(Number.isFinite(rawIdx) ? rawIdx : 0, weeks.length - 1));
   const [done, setDone] = useCanvasState<Record<string, boolean>>("done", {});
   const [notes, setNotes] = useCanvasState<Record<string, string>>("notes", {});
   const [syncCode, setSyncCode] = useCanvasState<string>("syncCode", "");
@@ -79,8 +105,12 @@ export default function EnglishPlan() {
     };
     return rank(a.text) - rank(b.text) || a.index - b.index;
   });
-  const quarterOf = (i: number) => Math.floor(i / 13);
   const advice = getAdvice(idx, weeks, done, notes);
+
+  useEffect(() => {
+    if (rawIdx !== idx) setIdx(idx);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rawIdx, idx]);
 
   // 开启/更换同步码后：拉取云端记录，云端较新则覆盖本机
   useEffect(() => {
@@ -126,7 +156,7 @@ export default function EnglishPlan() {
   return <Stack gap={18} style={{ maxWidth: 880, margin: "0 auto", padding: "16px 12px 32px", lineHeight: 1.65 }}>
     <Stack gap={5}>
       <Text size="small" tone="secondary">软件项目经理兼技术经理 · 用英语听说能力打造差异化优势</Text>
-      <H1>英语三年规划 · 第一年 52 周执行</H1>
+      <H1>英语三年规划 · 第一季度执行</H1>
       <Text tone="secondary">每天 15 分钟单词；周一、三、五、六、日另加 15 分钟主任务。第 7 个月起周末加一节外教课。累了就停，周末不补课。</Text>
     </Stack>
     <Row wrap gap={6}>{labels.map((l, i) => <Pill key={l} active={tab === i} onClick={() => setTab(i)}>{l}</Pill>)}</Row>
@@ -151,7 +181,7 @@ export default function EnglishPlan() {
         <Button disabled={idx === weeks.length - 1} onClick={() => go(idx + 1)}>下周</Button>
       </Row>
       <Stack gap={4}>
-        <Text size="small" style={{ color: theme.text.link }}>{idx < 0 ? "准备阶段 · 起步动作" : `第 ${quarterOf(idx) + 1} 季度`}</Text>
+        <Text size="small" style={{ color: theme.text.link }}>{idx < 0 ? "准备阶段 · 起步动作" : "第一季度 · 精听跟读打基础"}</Text>
         <H2>{w.title}</H2>
         {!isBuffer && idx >= 0 && <Text tone="secondary">每天单词 15 分钟；主任务日再加 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
         {!isBuffer && idx < 0 && <Text tone="secondary">起步动作共 {w.todos.length} 项，已完成 {completed} 项。完成后 12/21 直接进入第 1 周节奏。</Text>}
@@ -173,15 +203,15 @@ export default function EnglishPlan() {
         <CardHeader>{w.record || "✎ 本周记录"}</CardHeader>
         <CardBody><Stack gap={8}>
           <TextArea rows={3} value={notes[idx] || ""} onChange={v => setNotes(x => ({ ...x, [idx]: v }))} placeholder="词汇量 / 听懂比例 / 回放次数 / 上课节数 / 实战。只记数字和一句感受即可。" />
-          <Text size="small" tone="secondary">记录在浏览器本地保存，全年记录在「52 周计划」页底部汇总。</Text>
+          <Text size="small" tone="secondary">记录保存在本机并自动云同步，在「第一季度」页底部汇总。</Text>
         </Stack></CardBody>
       </Card>
       <Text size="small" tone="secondary">语言学习拼的是不断线，不是单日强度。整周超负荷时允许只做单词、甚至零任务。</Text>
     </>}
 
     {tab === 1 && <>
-      <H2>第一年 · 52 周执行计划</H2>
-      <Text tone="secondary">2026/12/21 起正式执行。每天 15 分钟单词，每周 5 天主任务；每 13 周一个季度，季度末留白只保持单词不断线。</Text>
+      <H2>第一季度 · 12 周＋复盘周</H2>
+      <Text tone="secondary">2026/12/21 起执行。每天 15 分钟单词，每周 5 天主任务；只展开当前季度，复盘后再生成下一季度任务。</Text>
       <Stack gap={4}>
         <Text weight="semibold" style={{ color: theme.text.link }}>准备阶段 · 12/18 – 12/20</Text>
         <Row wrap justify="space-between">
@@ -192,19 +222,22 @@ export default function EnglishPlan() {
       </Stack>
       <Divider />
       {weeks.map((x, i) => <Stack key={i} gap={4}>
-        {i % 13 === 0 && <>
-          {i > 0 && <Divider />}
-          <Text weight="semibold" style={{ color: theme.text.link }}>{["第一季度 · 精听跟读打基础", "第二季度 · 转向会议场景", "第三季度 · 外教一对一上场", "第四季度 · 脱离翻译软件实战"][i / 13]}</Text>
-        </>}
         <Row wrap justify="space-between">
           <H3>{x.title}</H3>
           <Button onClick={() => go(i)}>打开这周</Button>
         </Row>
         {x.notes.map((n, j) => <Text key={j} tone="secondary" size="small">{n}</Text>)}
       </Stack>)}
+      <Divider />
+      <H2>后续季度（复盘后再展开）</H2>
+      {futureQuarters.map(([title, body]) => <Stack key={title} gap={3}>
+        <H3>{title}</H3>
+        <Text>{body}</Text>
+      </Stack>)}
+      <Text tone="secondary">每个季度只制定下一季度详细任务；每月根据记录调整目标和方法。</Text>
       {Object.values(notes).some(v => v.trim()) && <Stack gap={9}>
         <Divider />
-        <H2>我的年度记录</H2>
+        <H2>我的季度记录</H2>
         {weeks.map((x, i) => notes[i]?.trim() ? <Stack gap={3} key={i}>
           <Row><Button variant="ghost" onClick={() => go(i)}>{x.title}</Button></Row>
           <Text style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{notes[i]}</Text>
@@ -214,7 +247,7 @@ export default function EnglishPlan() {
 
     {tab === 2 && <>
       <H2>三年路线</H2>
-      <Text>目标定位：大项目丰富经验 + 多项目执行能力 + 顺畅的海外项目沟通，三者叠加成为公司里稀缺的能力组合，作为薪资提升或转换赛道的最直接通道。</Text>
+      <Text>目标定位：大项目经验＋多项目执行＋海外沟通，组合成稀缺能力，用于涨薪或转赛道。</Text>
       {roadmap.map(([y, title, body]) => <Grid key={y} columns="66px minmax(0,1fr)" gap={10} style={{ paddingTop: 12, borderTop: line }}>
         <Text style={{ color: theme.text.link }} weight="medium">{y}</Text>
         <Stack gap={4}><H3>{title}</H3><Text>{body}</Text></Stack>
@@ -235,6 +268,18 @@ export default function EnglishPlan() {
         <Divider />
         <H3>{title}</H3>
         {items.map((t, i) => <Text key={i}>{t}</Text>)}
+        {title.startsWith("听力") && <>
+          <H3>精听六步法（每次 15 分钟）</H3>
+          {listeningMethod.map((t, i) => <Text key={i}>{t}</Text>)}
+          <H3>精听笔记本怎么记</H3>
+          {notebookGuide.map((t, i) => <Text key={i}>{t}</Text>)}
+          <Text weight="semibold">图片示例（可按这个格式做纸质笔记）：</Text>
+          <img
+            src="assets/listening-note-example.png"
+            alt="英语精听笔记本填写示例：精听记录、最难三句、连读弱读清单和每周复盘"
+            style={{ width: "100%", maxWidth: 720, height: "auto", border: line, borderRadius: 8 }}
+          />
+        </>}
       </Stack>)}
       <Divider />
       <H3>每天时间怎么花</H3>

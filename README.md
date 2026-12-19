@@ -1,6 +1,6 @@
 # 英语三年规划 · 执行追踪网页
 
-个人英语学习计划（3 年路线 + 第一年 52 周执行）的追踪工具。
+个人英语学习计划（3 年路线 + 当前季度每周执行）的追踪工具。当前只展开第一季度 12 周任务和第 13 周复盘，后续季度在复盘后再生成。
 源文档：飞书 wiki《英语沟通能力3年提升规划》
 https://my.feishu.cn/wiki/FqtDwhLywi4HtWkdDwTcEccMnHb （docx obj_token: UNkwd0dU0opM8Exfn1ncantSn8f）
 
@@ -12,8 +12,10 @@ GitHub Pages 从 main 分支根目录自动发布，push 后约 1～2 分钟生�
 ## 技术结构
 
 - 纯静态：React 19 + esbuild 打包，无后端。`index.html` 加载 `app.js`
-- `src/data.ts`：**全部计划内容**。`weeks`（52 周，索引 0～51）、`prepWeek`（准备阶段，独立用 idx=-1 表示，不打乱周索引）、`phrases`（会议救场句）
-- `src/App.tsx`：页面与交互。周勾选/笔记通过 `useCanvasState` 存 localStorage（key 前缀 `career-plan:`）
+- `src/data.ts`：**全部计划内容**。`weeks`（当前 13 周，索引 0～12）、`prepWeek`（准备阶段，独立用 idx=-1 表示，不打乱周索引）、`phrases`（会议救场句）
+- `src/App.tsx`：页面与交互。周勾选/笔记通过 `useCanvasState` 存 localStorage（key 前缀 `career-plan:`）；学习通道包含精听六步法、笔记模板及示例图片
+- `assets/listening-note-example.png`：精听笔记示例图，源文件在工作区的 `assets/listening-note-example.html`
+- 打卡记录仍以 `周索引-任务索引` 为 key。周二、周四任务分别固定在索引 10、11，按星期排序展示，不要插入到原 0～9 中间，以免旧记录错位
 - `src/sync.ts` + `src/config.ts`：Supabase 云端同步。表 `plan_states(sync_code PK, state jsonb, updated_at)`，整份状态 last-write-wins，改动后 800ms 防抖上传；开启同步时云端为空会立即上传本机记录
 - `src/advice.ts`：根据勾选完成率/复盘记录自动生成调整建议（📌 卡片）
 
