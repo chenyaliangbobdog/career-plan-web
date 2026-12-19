@@ -14,10 +14,10 @@ const roadmap: [string, string, string][] = [
 
 const channels: [string, string[]][] = [
   ["单词（每天 15 分钟）", [
-    "扇贝单词，先四级核心词库，再换商务/IT 词库。每天新词 10 个加复习（App 自动安排），四级核心 1878 词约 6 个月学完，正好衔接换库。每季度用扇贝自带的词汇量测试测一次并记录；每年底用 Preply 版 preply.com/en/learn/english/test-your-vocab 交叉验证一次。",
+    "四级核心共 1878 词，已学 75、剩 1803；每天新词 10 个加复习，约 181 天完成，再换商务/IT 词库。每季度用扇贝测词汇量，年底用 test-your-vocab 交叉验证。",
     "基线（2026/12/18）：扇贝阅读词汇量 3710，听力词汇量 3203；test-your-vocab 3598。",
   ]],
-  ["听力（每天 15 分钟）", [
+  ["听力（主任务日 15 分钟）", [
     "「每日英语听力」App 精听。栏目路线：BBC 6 Minute English → ESL Pod → Business English Pod → 真实会议录像。",
   ]],
   ["口语（周末为主）", [
@@ -35,8 +35,8 @@ const channels: [string, string[]][] = [
 
 const daily = [
   "早晨或通勤 15 分钟：背单词（App 自动安排复习，只管完成当天任务）。",
-  "晚上 15 分钟：精听或跟读，内容按当周任务安排。",
-  "每周一、三、五、六、日各 30 分钟，按当周任务执行；第 7 个月起周末其中一天上 1 节外教一对一。",
+  "主任务日晚上 15 分钟：精听、跟读或当周其他任务。",
+  "每天 15 分钟单词；周一、三、五、六、日另加 15 分钟主任务。第 7 个月起周末其中一天上 1 节外教一对一。",
 ];
 
 const quarterly = [
@@ -47,10 +47,10 @@ const quarterly = [
 ];
 
 const currentSituation = [
-  "当前水平：约大学英语三级到四级，借助词汇补充可以进行简单对话。起点基线（2026/12，扇贝测试）：阅读词汇量 3710、听力词汇量 3203——听力比阅读低约 500，印证卡点在听；后续每季度以扇贝测试为准跟踪。",
-  "核心卡点：对方说的话不能马上理解——问题主要不是词汇量，而是不熟悉连读、弱读和真实语速。",
-  "当前方式：借助实时翻译软件听懂，再简单组织语言回答，已用这种方式完成过简单交流。",
-  "因此本规划前 3 个月主攻精听与跟读，第 4 个月起转向会议场景，第 7 个月起上外教一对一，第 10 个月起脱离翻译软件实战。",
+  "当前水平：约三级到四级。基线（2026/12 扇贝）：阅读 3710、听力 3203，听力弱约 500；每季度复测。",
+  "核心卡点：听不懂常速——不是词汇问题，而是连读弱读不熟＋习惯脑内翻译。12/19 实测：3 分钟常速听懂约 60%。对策：第 1 周起逐句精听＋关键词复述，每周记「暂停回放次数」。",
+  "当前方式：依赖实时翻译软件，能完成简单交流。",
+  "节奏：前 3 个月精听跟读 → 第 4 个月会议场景 → 第 7 个月外教一对一 → 第 10 个月脱离翻译软件。",
 ];
 
 export default function EnglishPlan() {
@@ -70,6 +70,15 @@ export default function EnglishPlan() {
   const line = `1px solid ${theme.stroke.tertiary}`;
   const isBuffer = w.todos.length === 0;
   const completed = w.todos.filter((_, i) => done[`${idx}-${i}`]).length;
+  const weekDays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+  // 新增任务追加在数据末尾以保护旧勾选编号，显示时仍按星期排序
+  const displayedTodos = w.todos.map((text, index) => ({ text, index })).sort((a, b) => {
+    const rank = (text: string) => {
+      const i = weekDays.findIndex(day => text.startsWith(day));
+      return i < 0 ? 99 : i;
+    };
+    return rank(a.text) - rank(b.text) || a.index - b.index;
+  });
   const quarterOf = (i: number) => Math.floor(i / 13);
   const advice = getAdvice(idx, weeks, done, notes);
 
@@ -118,7 +127,7 @@ export default function EnglishPlan() {
     <Stack gap={5}>
       <Text size="small" tone="secondary">软件项目经理兼技术经理 · 用英语听说能力打造差异化优势</Text>
       <H1>英语三年规划 · 第一年 52 周执行</H1>
-      <Text tone="secondary">工作日每天 30 分钟（一、三、五、六、日），第 7 个月起周末加一节外教课。哪天实在累了就停，周末不补课，下周从当周任务继续。</Text>
+      <Text tone="secondary">每天 15 分钟单词；周一、三、五、六、日另加 15 分钟主任务。第 7 个月起周末加一节外教课。累了就停，周末不补课。</Text>
     </Stack>
     <Row wrap gap={6}>{labels.map((l, i) => <Pill key={l} active={tab === i} onClick={() => setTab(i)}>{l}</Pill>)}</Row>
 
@@ -144,7 +153,7 @@ export default function EnglishPlan() {
       <Stack gap={4}>
         <Text size="small" style={{ color: theme.text.link }}>{idx < 0 ? "准备阶段 · 起步动作" : `第 ${quarterOf(idx) + 1} 季度`}</Text>
         <H2>{w.title}</H2>
-        {!isBuffer && idx >= 0 && <Text tone="secondary">每天两个勾选：单词 15 分钟 + 当日主任务 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
+        {!isBuffer && idx >= 0 && <Text tone="secondary">每天单词 15 分钟；主任务日再加 15 分钟。已完成 {completed} / {w.todos.length}</Text>}
         {!isBuffer && idx < 0 && <Text tone="secondary">起步动作共 {w.todos.length} 项，已完成 {completed} 项。完成后 12/21 直接进入第 1 周节奏。</Text>}
       </Stack>
       {advice.length > 0 && <Card><CardBody><Stack gap={4}>
@@ -153,17 +162,17 @@ export default function EnglishPlan() {
       {isBuffer ?
         <Card><CardBody><Stack gap={6}>
           {w.notes.map((n, i) => <Text key={i}>{n}</Text>)}
-        </Stack></CardBody></Card>        : <Stack gap={0}>{w.todos.map((t, i) => {
-          const id = `${idx}-${i}`;
+        </Stack></CardBody></Card>        : <Stack gap={0}>{displayedTodos.map(({ text, index }) => {
+          const id = `${idx}-${index}`;
           return <Stack key={id} gap={0} style={{ padding: "8px 0", borderTop: line }}>
-            <Checkbox checked={!!done[id]} onChange={v => setDone(x => ({ ...x, [id]: v }))} label={<span style={{ color: done[id] ? theme.text.secondary : theme.text.primary }}>{t}</span>} />
+            <Checkbox checked={!!done[id]} onChange={v => setDone(x => ({ ...x, [id]: v }))} label={<span style={{ color: done[id] ? theme.text.secondary : theme.text.primary }}>{text}</span>} />
           </Stack>;
         })}</Stack>}
       {w.notes.length > 0 && !isBuffer && <Stack gap={4}>{w.notes.map((n, i) => <Text key={i} tone="secondary" size="small">{n}</Text>)}</Stack>}
       <Card>
         <CardHeader>{w.record || "✎ 本周记录"}</CardHeader>
         <CardBody><Stack gap={8}>
-          <TextArea rows={3} value={notes[idx] || ""} onChange={v => setNotes(x => ({ ...x, [idx]: v }))} placeholder="词汇量 / 听懂比例 / 上课节数 / 实战情况。只记数字和一句感受即可。" />
+          <TextArea rows={3} value={notes[idx] || ""} onChange={v => setNotes(x => ({ ...x, [idx]: v }))} placeholder="词汇量 / 听懂比例 / 回放次数 / 上课节数 / 实战。只记数字和一句感受即可。" />
           <Text size="small" tone="secondary">记录在浏览器本地保存，全年记录在「52 周计划」页底部汇总。</Text>
         </Stack></CardBody>
       </Card>
@@ -172,7 +181,7 @@ export default function EnglishPlan() {
 
     {tab === 1 && <>
       <H2>第一年 · 52 周执行计划</H2>
-      <Text tone="secondary">准备阶段 12/18–12/20 完成起步动作，2026/12/21 起正式执行。每 13 周一个季度，季度末一周留白只保持单词不断线。</Text>
+      <Text tone="secondary">2026/12/21 起正式执行。每天 15 分钟单词，每周 5 天主任务；每 13 周一个季度，季度末留白只保持单词不断线。</Text>
       <Stack gap={4}>
         <Text weight="semibold" style={{ color: theme.text.link }}>准备阶段 · 12/18 – 12/20</Text>
         <Row wrap justify="space-between">
@@ -228,7 +237,7 @@ export default function EnglishPlan() {
         {items.map((t, i) => <Text key={i}>{t}</Text>)}
       </Stack>)}
       <Divider />
-      <H3>每天 30 分钟怎么花</H3>
+      <H3>每天时间怎么花</H3>
       {daily.map((d, i) => <Text key={i}>· {d}</Text>)}
     </>}
 
@@ -240,7 +249,7 @@ export default function EnglishPlan() {
         <H3>{title}</H3>
         <Text>{body}</Text>
       </Stack>)}
-      <Text tone="secondary">从下周开始，每天 30 分钟，加上当周小任务。其他的事情，慢慢来。</Text>
+      <Text tone="secondary">每天 15 分钟单词，主任务日再加 15 分钟。其他的事情，慢慢来。</Text>
     </>}
   </Stack>;
 }
