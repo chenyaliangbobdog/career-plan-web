@@ -45742,24 +45742,16 @@ ${suffix}`;
   });
 
   // src/config.ts
-  var SUPABASE_URL, SUPABASE_ANON_KEY;
+  var SUPABASE_URL, SUPABASE_ANON_KEY, PERSONAL_SYNC_CODE;
   var init_config = __esm({
     "src/config.ts"() {
       SUPABASE_URL = "https://qmjolontpalnvfyddrse.supabase.co";
       SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtam9sb250cGFsbnZmeWRkcnNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjQzMTMsImV4cCI6MjExMzIwMDMxM30.pbVRdJsNIJjmGkyulwSGPJHxtyitXETp6hOslKGn_pY";
+      PERSONAL_SYNC_CODE = "ENGLISH-542416368BE60C1C1294BE9E";
     }
   });
 
   // src/sync.ts
-  function newSyncCode() {
-    const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-    let code = "";
-    for (let i = 0; i < 10; i++) {
-      code += chars[Math.floor(Math.random() * chars.length)];
-      if (i === 4) code += "-";
-    }
-    return code;
-  }
   async function pullState(syncCode) {
     if (!client) return null;
     const { data, error } = await client.from("plan_states").select("state, updated_at").eq("sync_code", syncCode).maybeSingle();
@@ -45828,10 +45820,10 @@ ${suffix}`;
     const idx = Math.max(-1, Math.min(Number.isFinite(rawIdx) ? rawIdx : 0, weeks.length - 1));
     const [done, setDone] = useCanvasState("done", {});
     const [notes, setNotes] = useCanvasState("notes", {});
-    const [syncCode, setSyncCode] = useCanvasState("syncCode", "");
+    const [legacySyncCode] = useCanvasState("syncCode", "");
+    const syncCode = PERSONAL_SYNC_CODE;
     const [localUpdated, setLocalUpdated] = useCanvasState("updatedAt", 0);
     const [syncStatus, setSyncStatus] = (0, import_react2.useState)("");
-    const [codeInput, setCodeInput] = (0, import_react2.useState)("");
     const hydrated = (0, import_react3.useRef)(false);
     const pushTimer = (0, import_react3.useRef)(null);
     const w = idx < 0 ? prepWeek : weeks[idx];
@@ -45856,18 +45848,25 @@ ${suffix}`;
     }, [rawIdx, idx]);
     (0, import_react3.useEffect)(() => {
       hydrated.current = false;
-      if (!syncReady || !syncCode) {
+      if (!syncReady) {
         hydrated.current = true;
         return;
       }
       setSyncStatus("同步中…");
-      pullState(syncCode).then((cloud) => {
+      pullState(syncCode).then(async (cloud) => {
+        let fromLegacy = false;
+        if (!cloud && legacySyncCode && legacySyncCode !== syncCode) {
+          cloud = await pullState(legacySyncCode);
+          fromLegacy = Boolean(cloud);
+        }
         if (cloud && cloud.updated_at > localUpdated) {
           setDone(cloud.state.done || {});
           setNotes(cloud.state.notes || {});
           if (typeof cloud.state.week === "number") setIdx(cloud.state.week);
           setLocalUpdated(cloud.updated_at);
-        } else if (!cloud) {
+          if (fromLegacy) await pushState(syncCode, cloud.state, cloud.updated_at).catch(() => {
+          });
+        } else if (!cloud || fromLegacy) {
           const t = Date.now();
           setLocalUpdated(t);
           pushState(syncCode, { done, notes, week: idx }, t).catch(() => {
@@ -45897,25 +45896,10 @@ ${suffix}`;
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Text, { tone: "secondary", children: "每天 15 分钟单词；周一、三、五、六、日另加 15 分钟主任务。第 7 个月起周末加一节外教课。累了就停，周末不补课。" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Row, { wrap: true, gap: 6, children: labels.map((l, i) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Pill, { active: tab === i, onClick: () => setTab(i), children: l }, l)) }),
-      syncReady && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Row, { wrap: true, gap: 8, style: { alignItems: "center" }, children: !syncCode ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-          "input",
-          {
-            value: codeInput,
-            onChange: (e) => setCodeInput(e.target.value),
-            placeholder: "输入同步码，多设备共享记录",
-            style: { fontSize: 13, padding: "6px 10px", border: `1px solid ${theme2.stroke.tertiary}`, borderRadius: 6, flex: "1 1 200px" }
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: !codeInput.trim(), onClick: () => setSyncCode(codeInput.trim().toUpperCase()), children: "开启同步" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "ghost", onClick: () => setSyncCode(newSyncCode()), children: "生成新同步码" })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { size: "small", tone: "secondary", children: [
-        "同步码 ",
-        syncCode,
-        " · ",
-        syncStatus || "已开启",
-        "。其他设备输入同一同步码即可共享记录；同步码即密码，请勿外传。"
-      ] }) }),
+      syncReady && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Text, { size: "small", tone: "secondary", children: [
+        "☁️ 自动云同步 · ",
+        syncStatus || "已开启"
+      ] }),
       tab === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Row, { wrap: true, gap: 8, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: idx === -1, onClick: () => go(idx - 1), children: "上周" }),
@@ -46065,6 +46049,7 @@ ${suffix}`;
       import_react3 = __toESM(require_react());
       init_data();
       init_sync();
+      init_config();
       init_advice();
       import_jsx_runtime2 = __toESM(require_jsx_runtime());
       labels = ["本周执行", "第一季度", "三年路线", "学习通道", "会议救场句"];

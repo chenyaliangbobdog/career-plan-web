@@ -1,7 +1,8 @@
 import { Button, Card, CardBody, CardHeader, Checkbox, Divider, Grid, H1, H2, H3, Pill, Row, Select, Stack, Text, TextArea, useCanvasState, useHostTheme, useState } from "./shim";
 import { useEffect, useRef } from "react";
 import { weeks, phrases, prepWeek } from "./data";
-import { syncReady, newSyncCode, pullState, pushState } from "./sync";
+import { syncReady, pullState, pushState } from "./sync";
+import { PERSONAL_SYNC_CODE } from "./config";
 import { getAdvice } from "./advice";
 
 const labels = ["本周执行", "第一季度", "三年路线", "学习通道", "会议救场句"];
@@ -85,10 +86,10 @@ export default function EnglishPlan() {
   const idx = Math.max(-1, Math.min(Number.isFinite(rawIdx) ? rawIdx : 0, weeks.length - 1));
   const [done, setDone] = useCanvasState<Record<string, boolean>>("done", {});
   const [notes, setNotes] = useCanvasState<Record<string, string>>("notes", {});
-  const [syncCode, setSyncCode] = useCanvasState<string>("syncCode", "");
+  const [legacySyncCode] = useCanvasState<string>("syncCode", "");
+  const syncCode = PERSONAL_SYNC_CODE;
   const [localUpdated, setLocalUpdated] = useCanvasState<number>("updatedAt", 0);
   const [syncStatus, setSyncStatus] = useState("");
-  const [codeInput, setCodeInput] = useState("");
   const hydrated = useRef(false);
   const pushTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const w = idx < 0 ? prepWeek : weeks[idx];
@@ -112,19 +113,24 @@ export default function EnglishPlan() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rawIdx, idx]);
 
-  // 开启/更换同步码后：拉取云端记录，云端较新则覆盖本机
+  // 固定个人模式：自动拉取云端记录，首次打开时迁移旧同步码数据
   useEffect(() => {
     hydrated.current = false;
-    if (!syncReady || !syncCode) { hydrated.current = true; return; }
+    if (!syncReady) { hydrated.current = true; return; }
     setSyncStatus("同步中…");
-    pullState(syncCode).then(cloud => {
+    pullState(syncCode).then(async cloud => {
+      let fromLegacy = false;
+      if (!cloud && legacySyncCode && legacySyncCode !== syncCode) {
+        cloud = await pullState(legacySyncCode);
+        fromLegacy = Boolean(cloud);
+      }
       if (cloud && cloud.updated_at > localUpdated) {
         setDone(cloud.state.done || {});
         setNotes(cloud.state.notes || {});
         if (typeof cloud.state.week === "number") setIdx(cloud.state.week);
         setLocalUpdated(cloud.updated_at);
-      } else if (!cloud) {
-        // 云端还没有这个同步码的数据：立即把本机已有记录上传
+        if (fromLegacy) await pushState(syncCode, cloud.state, cloud.updated_at).catch(() => {});
+      } else if (!cloud || fromLegacy) {
         const t = Date.now();
         setLocalUpdated(t);
         pushState(syncCode, { done, notes, week: idx }, t).catch(() => {});
@@ -161,18 +167,7 @@ export default function EnglishPlan() {
     </Stack>
     <Row wrap gap={6}>{labels.map((l, i) => <Pill key={l} active={tab === i} onClick={() => setTab(i)}>{l}</Pill>)}</Row>
 
-    {syncReady && <Row wrap gap={8} style={{ alignItems: "center" }}>
-      {!syncCode ? <>
-        <input
-          value={codeInput}
-          onChange={e => setCodeInput(e.target.value)}
-          placeholder="输入同步码，多设备共享记录"
-          style={{ fontSize: 13, padding: "6px 10px", border: `1px solid ${theme.stroke.tertiary}`, borderRadius: 6, flex: "1 1 200px" }}
-        />
-        <Button disabled={!codeInput.trim()} onClick={() => setSyncCode(codeInput.trim().toUpperCase())}>开启同步</Button>
-        <Button variant="ghost" onClick={() => setSyncCode(newSyncCode())}>生成新同步码</Button>
-      </> : <Text size="small" tone="secondary">同步码 {syncCode} · {syncStatus || "已开启"}。其他设备输入同一同步码即可共享记录；同步码即密码，请勿外传。</Text>}
-    </Row>}
+    {syncReady && <Text size="small" tone="secondary">☁️ 自动云同步 · {syncStatus || "已开启"}</Text>}
 
     {tab === 0 && <>
       <Row wrap gap={8}>

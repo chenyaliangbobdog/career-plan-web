@@ -267,7 +267,7 @@
       <div class="card task-list" id="allList"></div>
     </section>
 
-    <div class="footer">逾期事项会自动进入今天 · ↑↓ 可调整顺序 · 删除后可撤销<br>本机自动保存，开启云同步后可跨设备恢复；同步码即密码，请保存好</div>
+    <div class="footer">逾期事项会自动进入今天 · ↑↓ 可调整顺序 · 删除后可撤销<br>本机自动保存，打开即自动云同步，可跨设备恢复</div>
   </main>
   <div class="date-popover" id="datePopover" role="dialog" aria-label="选择日期" hidden>
     <div class="calendar-head">
@@ -289,6 +289,7 @@
     const CATEGORY_KEY = "personal-simple-plan-categories-v1";
     const SYNC_CODE_KEY = "personal-simple-plan-sync-code";
     const SYNC_UPDATED_KEY = "personal-simple-plan-updated-at";
+    const PERSONAL_SYNC_CODE = "MYPLAN-D4B945C4FEFF11AC8EA891F5";
     const SUPABASE_URL = "https://qmjolontpalnvfyddrse.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFtam9sb250cGFsbnZmeWRkcnNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MjQzMTMsImV4cCI6MjExMzIwMDMxM30.pbVRdJsNIJjmGkyulwSGPJHxtyitXETp6hOslKGn_pY";
     const DEFAULT_CATEGORIES = ["工作", "生活", "孩子"];
@@ -305,62 +306,22 @@
     let tasks = loadTasks();
     let lastDeleted = null;
     let undoTimer = null;
-    let syncCode = localStorage.getItem(SYNC_CODE_KEY) || "";
+    const legacySyncCode = localStorage.getItem(SYNC_CODE_KEY) || "";
+    const syncCode = PERSONAL_SYNC_CODE;
     let localUpdated = Number(localStorage.getItem(SYNC_UPDATED_KEY) || 0);
-    let syncStatus = syncCode ? "等待同步" : "";
-    let hydrated = !syncCode;
+    let syncStatus = "等待同步";
+    let hydrated = false;
     let syncTimer = null;
 
-    function newSyncCode() {
-      const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 10; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-        if (i === 4) code += "-";
-      }
-      return code;
-    }
     function renderSyncPanel() {
       const bar = $("syncBar");
       bar.replaceChildren();
-      if (!syncCode) {
-        const input = document.createElement("input");
-        input.className = "sync-input";
-        input.placeholder = "输入本清单专用同步码";
-        input.setAttribute("aria-label", "同步码");
-        const enable = document.createElement("button");
-        enable.className = "sync-button";
-        enable.textContent = "开启同步";
-        enable.addEventListener("click", () => {
-          const value = input.value.trim().toUpperCase();
-          if (value) { syncCode = value; startSync(); }
-        });
-        input.addEventListener("keydown", event => { if (event.key === "Enter") enable.click(); });
-        const generate = document.createElement("button");
-        generate.className = "sync-button secondary";
-        generate.textContent = "生成同步码";
-        generate.addEventListener("click", () => { syncCode = newSyncCode(); startSync(); });
-        bar.append(input, enable, generate);
-      } else {
-        const text = document.createElement("span");
-        text.className = "sync-text";
-        text.textContent = `☁️ ${syncCode} · ${syncStatus}`;
-        const change = document.createElement("button");
-        change.className = "sync-button secondary";
-        change.textContent = "更换";
-        change.addEventListener("click", () => {
-          syncCode = "";
-          hydrated = false;
-          syncStatus = "";
-          localStorage.removeItem(SYNC_CODE_KEY);
-          renderSyncPanel();
-        });
-        bar.append(text, change);
-      }
+      const text = document.createElement("span");
+      text.className = "sync-text";
+      text.textContent = `☁️ 自动云同步 · ${syncStatus}`;
+      bar.appendChild(text);
     }
     async function startSync() {
-      if (!syncCode) return;
-      localStorage.setItem(SYNC_CODE_KEY, syncCode);
       hydrated = false;
       syncStatus = "同步中…";
       renderSyncPanel();
@@ -370,9 +331,21 @@
         });
         if (!response.ok) throw new Error("pull failed");
         const rows = await response.json();
-        const cloud = rows[0];
+        let cloud = rows[0];
+        let fromLegacy = false;
+        if (!cloud && legacySyncCode && legacySyncCode !== syncCode) {
+          const legacyResponse = await fetch(`${SUPABASE_URL}/rest/v1/plan_states?select=state,updated_at&sync_code=eq.${encodeURIComponent(legacySyncCode)}`, {
+            headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+          });
+          if (!legacyResponse.ok) throw new Error("legacy pull failed");
+          const legacyRows = await legacyResponse.json();
+          if (legacyRows[0] && legacyRows[0].state && legacyRows[0].state.app === "my-plan") {
+            cloud = legacyRows[0];
+            fromLegacy = true;
+          }
+        }
         if (cloud && (!cloud.state || cloud.state.app !== "my-plan")) {
-          syncStatus = "此码已被其他应用占用，请更换";
+          syncStatus = "同步数据异常，已保存在本机";
           renderSyncPanel();
           return;
         }
@@ -389,7 +362,8 @@
           render();
         }
         hydrated = true;
-        if (!cloud || cloudTime < localUpdated) scheduleSync();
+        if (fromLegacy || !cloud || cloudTime < localUpdated) scheduleSync();
+        if (fromLegacy) localStorage.removeItem(SYNC_CODE_KEY);
         syncStatus = "已同步";
         renderSyncPanel();
       } catch {
@@ -1114,7 +1088,7 @@
     $("dateText").textContent = new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric", weekday: "long" }).format(now);
     renderSyncPanel();
     render();
-    if (syncCode) startSync();
+    startSync();
   </script>
 </body>
 </html>
