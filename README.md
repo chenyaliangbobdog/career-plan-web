@@ -6,8 +6,14 @@ https://my.feishu.cn/wiki/FqtDwhLywi4HtWkdDwTcEccMnHb （docx obj_token: UNkwd0d
 
 ## 线上地址
 
-https://chenyaliangbobdog.github.io/career-plan-web/
+- 英语规划：https://chenyaliangbobdog.github.io/career-plan-web/
+- My Plan 待办清单：https://chenyaliangbobdog.github.io/career-plan-web/my-plan/
+
 GitHub Pages 从 main 分支根目录自动发布，push 后约 1～2 分钟生效。
+
+### My Plan 待办清单
+
+`my-plan/index.html` 是独立单文件应用，支持分类、今日/必须事项、日期时间、原地编辑、排序和删除撤销。数据保存在 localStorage，并可通过独立同步码备份到同一个 Supabase `plan_states` 表；云端 `state.app` 固定为 `my-plan`，与英语规划数据隔离。同步码只由用户保存，不写入仓库。
 
 ## 技术结构
 
