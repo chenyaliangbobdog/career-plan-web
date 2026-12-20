@@ -333,14 +333,15 @@
         const rows = await response.json();
         let cloud = rows[0];
         let fromLegacy = false;
-        if (!cloud && legacySyncCode && legacySyncCode !== syncCode) {
+        if (legacySyncCode && legacySyncCode !== syncCode) {
           const legacyResponse = await fetch(`${SUPABASE_URL}/rest/v1/plan_states?select=state,updated_at&sync_code=eq.${encodeURIComponent(legacySyncCode)}`, {
             headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
           });
           if (!legacyResponse.ok) throw new Error("legacy pull failed");
           const legacyRows = await legacyResponse.json();
-          if (legacyRows[0] && legacyRows[0].state && legacyRows[0].state.app === "my-plan") {
-            cloud = legacyRows[0];
+          const candidate = legacyRows[0];
+          if (candidate && candidate.state && candidate.state.app === "my-plan" && (!cloud || Date.parse(candidate.updated_at) > Date.parse(cloud.updated_at))) {
+            cloud = candidate;
             fromLegacy = true;
           }
         }
